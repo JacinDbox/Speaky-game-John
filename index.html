@@ -7,8 +7,7 @@
   <style>
     :root {
       --bg-abyss: #0a0712;
-      --panel-bg: rgba(18, 12, 28, 0.94);
-      --panel-border: rgba(168, 85, 247, 0.42);
+      --panel-border: rgba(168, 85, 247, 0.44);
       --text-main: #f5f0ff;
       --text-muted: #b6a6d4;
       --violet: #a855f7;
@@ -55,14 +54,14 @@
       background: linear-gradient(165deg, rgba(28, 18, 46, 0.97), rgba(11, 8, 18, 0.98));
       border: 1px solid var(--panel-border);
       border-radius: 18px;
-      box-shadow: 0 14px 48px rgba(0, 0, 0, 0.82), 0 0 36px rgba(147, 51, 234, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: 0 14px 48px rgba(0, 0, 0, 0.84), 0 0 36px rgba(147, 51, 234, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       backdrop-filter: blur(8px);
     }
 
     .btn-primary {
       background: linear-gradient(135deg, #7e22ce, #a855f7);
       color: #fff;
-      border: 1px solid rgba(233, 213, 255, 0.45);
+      border: 1px solid rgba(233, 213, 255, 0.48);
       border-radius: 12px;
       padding: 12px 22px;
       font-weight: 800;
@@ -81,15 +80,15 @@
     .btn-primary:active { transform: translateY(1px) scale(0.98); }
 
     .btn-secondary {
-      background: rgba(32, 22, 50, 0.9);
+      background: rgba(30, 22, 48, 0.92);
       color: var(--text-main);
-      border: 1px solid rgba(168, 85, 247, 0.36);
+      border: 1px solid rgba(168, 85, 247, 0.38);
       border-radius: 10px;
       padding: 7px 11px;
       font-weight: 700;
       font-size: 12px;
       cursor: pointer;
-      transition: background 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.12s ease, box-shadow 0.14s ease;
     }
     .btn-secondary:hover {
       background: rgba(56, 36, 86, 0.94);
@@ -103,16 +102,66 @@
       color: #fff !important;
       box-shadow: 0 0 14px rgba(245, 158, 11, 0.65);
     }
-    .btn-invincible-on {
-      background: linear-gradient(135deg, #9333ea, #f59e0b) !important;
-      border-color: #fef08a !important;
-      color: #fff !important;
-      box-shadow: 0 0 16px rgba(250, 204, 21, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
-    }
     .btn-muted {
       opacity: 0.55;
       border-color: rgba(239, 68, 68, 0.45);
+    }
+
+    /* Invincible Mode Active Button */
+    .btn-invincible-on {
+      background: linear-gradient(135deg, #d97706, #f59e0b, #eab308) !important;
+      border-color: #fef08a !important;
+      color: #140c02 !important;
+      font-weight: 900 !important;
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.8), 0 0 30px rgba(245, 158, 11, 0.45) !important;
+    }
+
+    /* Version Badge */
+    .version-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      color: #fde68a;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Floating Invincible Banner */
+    #statusBanner {
+      position: fixed;
+      top: 96px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 60;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.75);
+      white-space: nowrap;
+    }
+    #statusBanner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    #statusBanner.banner-on {
+      background: linear-gradient(135deg, rgba(217, 119, 6, 0.96), rgba(245, 158, 11, 0.96));
+      border: 1px solid #fef08a;
+      color: #140c02;
+      box-shadow: 0 0 24px rgba(250, 204, 21, 0.7);
+    }
+    #statusBanner.banner-off {
+      background: rgba(24, 18, 38, 0.95);
+      border: 1px solid rgba(168, 85, 247, 0.55);
+      color: #e9d5ff;
     }
 
     /* Top HUD */
@@ -131,8 +180,8 @@
       position: relative;
       width: 100%;
       height: 18px;
-      background: rgba(0, 0, 0, 0.8);
-      border: 1px solid rgba(168, 85, 247, 0.48);
+      background: rgba(0, 0, 0, 0.82);
+      border: 1px solid rgba(168, 85, 247, 0.5);
       border-radius: 999px;
       overflow: hidden;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
@@ -172,13 +221,18 @@
     }
     .hp-bar-wrap {
       position: relative;
-      width: 220px;
-      max-width: 48vw;
+      width: 224px;
+      max-width: 52vw;
       height: 22px;
-      background: rgba(0, 0, 0, 0.84);
-      border: 1px solid rgba(239, 68, 68, 0.55);
+      background: rgba(0, 0, 0, 0.85);
+      border: 1px solid rgba(239, 68, 68, 0.58);
       border-radius: 8px;
       overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .hp-bar-wrap.hp-invincible {
+      border-color: #fde047;
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.7);
     }
     #hpFill {
       height: 100%;
@@ -186,18 +240,10 @@
       background: linear-gradient(90deg, #b91c1c, #ef4444, #fb7185);
       transition: width 0.08s ease;
     }
-    #hpFill.hp-invincible {
-      background: linear-gradient(90deg, #9333ea, #f59e0b, #fef08a, #f59e0b, #9333ea);
-      background-size: 220% 100%;
-      animation: invincibleShimmer 1.8s linear infinite;
-    }
-    .hp-bar-wrap.hp-wrap-invincible {
-      border-color: rgba(250, 204, 21, 0.9);
-      box-shadow: 0 0 14px rgba(250, 204, 21, 0.5);
-    }
-    @keyframes invincibleShimmer {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 220% 50%; }
+    #hpFill.hp-fill-invincible {
+      background: linear-gradient(90deg, #d97706, #facc15, #fef08a, #f59e0b, #d97706);
+      background-size: 200% 100%;
+      animation: goldShimmer 1.8s linear infinite;
     }
     .hp-text {
       position: absolute;
@@ -206,8 +252,18 @@
       align-items: center;
       justify-content: center;
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 900;
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+      letter-spacing: 0.04em;
+    }
+    .hp-text.hp-text-invincible {
+      color: #140c02;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
+    }
+
+    @keyframes goldShimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
     }
 
     .stat-badges {
@@ -226,7 +282,6 @@
     }
     .badge-ls { border-color: rgba(34, 197, 94, 0.48); color: #bbf7d0; }
     .badge-vac { border-color: rgba(34, 211, 238, 0.78); color: #a5f3fc; animation: pulseAnim 0.9s infinite; }
-    .badge-inv { border-color: rgba(250, 204, 21, 0.85); color: #fef08a; background: rgba(120, 53, 15, 0.65); box-shadow: 0 0 10px rgba(250, 204, 21, 0.45); }
 
     .center-stats {
       display: flex;
@@ -234,8 +289,8 @@
       gap: 10px;
       padding: 6px 13px;
       border-radius: 12px;
-      background: rgba(12, 9, 18, 0.82);
-      border: 1px solid rgba(168, 85, 247, 0.32);
+      background: rgba(12, 9, 18, 0.84);
+      border: 1px solid rgba(168, 85, 247, 0.34);
       font-size: 13px;
       font-weight: 800;
     }
@@ -248,6 +303,7 @@
       align-items: center;
       justify-content: flex-end;
       gap: 5px;
+      max-width: 100%;
     }
 
     /* Boss HP Bar */
@@ -295,8 +351,8 @@
       gap: 5px;
       padding: 6px 10px;
       border-radius: 14px;
-      background: rgba(14, 10, 22, 0.86);
-      border: 1px solid rgba(168, 85, 247, 0.38);
+      background: rgba(14, 10, 22, 0.88);
+      border: 1px solid rgba(168, 85, 247, 0.4);
       pointer-events: none;
       max-width: 96vw;
       overflow-x: auto;
@@ -307,8 +363,8 @@
       gap: 4px;
       padding: 4px 8px;
       border-radius: 8px;
-      background: rgba(34, 24, 52, 0.85);
-      border: 1px solid rgba(168, 85, 247, 0.32);
+      background: rgba(34, 24, 52, 0.88);
+      border: 1px solid rgba(168, 85, 247, 0.34);
       font-size: 12px;
       font-weight: 800;
       white-space: nowrap;
@@ -332,12 +388,12 @@
     .modal-box {
       width: 100%;
       max-width: 540px;
-      padding: 24px 22px;
+      padding: 22px 20px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 15px;
+      gap: 13px;
       max-height: 92vh;
       overflow-y: auto;
     }
@@ -363,7 +419,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      padding: 12px;
+      padding: 11px;
       background: rgba(0, 0, 0, 0.45);
       border-radius: 12px;
       border: 1px solid rgba(168, 85, 247, 0.24);
@@ -487,6 +543,9 @@
   <!-- MAIN CANVAS -->
   <canvas id="gameCanvas"></canvas>
 
+  <!-- FLOATING INVINCIBLE STATUS BANNER -->
+  <div id="statusBanner"></div>
+
   <!-- TOP HUD -->
   <div id="hud" class="hidden">
     <div class="xp-bar-wrap">
@@ -499,14 +558,13 @@
 
     <div class="hud-row">
       <div class="hp-cluster">
-        <div class="hp-bar-wrap">
+        <div id="hpBarWrap" class="hp-bar-wrap">
           <div id="hpFill"></div>
           <div class="hp-text" id="hudHpText">120 / 120 HP</div>
         </div>
         <div class="stat-badges">
-          <span class="badge" title="Abyssal Aegis Damage Reduction">🛡️ <span id="hudDR">0%</span> DR</span>
-          <span class="badge badge-ls" title="Total Lifesteal (Blood Pact)">🩸 <span id="hudLS">0%</span> LS</span>
-          <span id="hudInvBadge" class="badge badge-inv hidden">✨ INVINCIBLE</span>
+          <span class="badge" title="Abyssal Ward Damage Reduction">🛡️ <span id="hudDR">0%</span> DR</span>
+          <span class="badge badge-ls" title="Sanguine Drain Lifesteal">🩸 <span id="hudLS">0%</span> LS</span>
           <span id="hudVacBadge" class="badge badge-vac hidden">🌀 VACUUM</span>
         </div>
       </div>
@@ -520,12 +578,12 @@
       </div>
 
       <div class="hud-controls">
-        <button id="btnInvincibleHud" class="btn-secondary" title="Toggle Invincible / God Mode (G)">🛡️ Invincible: OFF</button>
+        <button id="btnInvincible" class="btn-secondary" title="Toggle Invincible Mode (G or I)">🛡️ INVINCIBLE: OFF</button>
         <button id="btnSpeed" class="btn-secondary" style="color:#fcd34d;" title="Cycle Speed 1x / 2x / 4x (1/2/4 or F/T)">1x</button>
         <button id="btnVoice" class="btn-secondary" title="Toggle Speaki Voice (V)">🗣️ Voice</button>
         <button id="btnSfx" class="btn-secondary" title="Toggle Synth SFX (M)">🔊 SFX</button>
         <button id="btnDmgNums" class="btn-secondary" title="Toggle Damage Numbers">🔢 Dmg</button>
-        <button id="btnSpritesHud" class="btn-secondary" title="Sprite Assets & Local Preview">🖼️ Sprites</button>
+        <button id="btnSpritesHud" class="btn-secondary" title="Test Local Sprites">🖼️ Sprites</button>
         <button id="btnPause" class="btn-secondary" title="Pause (Space / P)">⏸️</button>
       </div>
     </div>
@@ -539,11 +597,11 @@
   <!-- BOTTOM 8-ABILITY BAR -->
   <div id="abilityBar" class="hidden"></div>
 
-  <!-- TITLE SCREEN -->
+  <!-- START SCREEN -->
   <div id="startScreen" class="modal-backdrop">
     <div class="gothic-panel modal-box">
-      <div>
-        <div style="font-size:11px;font-weight:800;letter-spacing:0.24em;text-transform:uppercase;color:#c084fc;">Infinite Dark-Fantasy Survivor</div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+        <span class="version-badge">v2.4 • Invincible Ready</span>
         <h1 class="title-main font-gothic">SPEAKI</h1>
         <div class="title-sub font-gothic">Dark Demon Lord</div>
       </div>
@@ -568,14 +626,19 @@
           <div id="totalRunsStart" class="rec-val" style="color:#67e8f9;">0</div>
         </div>
       </div>
-      <div style="display:flex;gap:10px;width:100%;flex-wrap:wrap;">
-        <button id="btnStart" class="btn-primary font-gothic" style="flex:1;min-width:180px;">Begin Ascension</button>
-        <button id="btnInvincibleStart" class="btn-secondary" style="padding:12px 14px;" title="Toggle Invincible / God Mode (G)">🛡️ Invincible: OFF</button>
+
+      <div style="display:flex;gap:10px;width:100%;">
+        <button id="btnStart" class="btn-primary font-gothic" style="flex:1;">Start Run</button>
         <button id="btnSpritesStart" class="btn-secondary" style="padding:12px 14px;">🖼️ Sprites</button>
       </div>
 
+      <!-- Prominent Invincible Toggle on Start Screen -->
+      <button id="btnInvincibleStart" class="btn-secondary" style="width:100%;padding:11px;font-size:13px;">
+        🛡️ INVINCIBLE: OFF (Idle Test Mode)
+      </button>
+
       <div style="font-size:12px;color:var(--text-muted);line-height:1.55;">
-        <b>WASD / Arrows</b> or <b>Touch</b> to crawl · <b>1/2/3</b> pick upgrades · <b>G</b> Invincible · <b>1/2/4 or F</b> speed · <b>V</b> Voice · <b>M</b> SFX · <b>Space/P</b> Pause
+        <b>WASD / Arrows</b> or <b>Touch</b> to crawl · <b>G / I</b> Invincible · <b>1/2/4</b> Speed · <b>1/2/3</b> Upgrades · <b>V</b> Voice · <b>M</b> SFX
       </div>
     </div>
   </div>
@@ -598,8 +661,8 @@
       <h2 class="font-gothic" style="margin:0;font-size:26px;">PAUSED</h2>
       <div style="width:100%;display:flex;flex-direction:column;gap:8px;">
         <button id="btnResume" class="btn-primary">Resume</button>
-        <button id="btnInvinciblePause" class="btn-secondary" style="padding:10px;" title="Toggle Invincible / God Mode (G)">🛡️ Invincible: OFF</button>
-        <button id="btnSpritesPause" class="btn-secondary" style="padding:10px;">🖼️ Sprites & Local Preview</button>
+        <button id="btnInvinciblePause" class="btn-secondary" style="padding:11px;font-size:13px;">🛡️ INVINCIBLE: OFF</button>
+        <button id="btnSpritesPause" class="btn-secondary" style="padding:10px;">🖼️ Test Local Sprites</button>
         <button id="btnRestartPause" class="btn-secondary" style="padding:10px;color:#fda4af;">Restart Run</button>
       </div>
     </div>
@@ -647,7 +710,6 @@
   <script>
     /*************************************************************************
      * 1. SMART SPEAKI VOICE MANAGER (14 MP3s with Dual-Filename Fallback)
-     * Priority: Game Over (5) > Boss (4) > Level-Up/Upgrade (3) > Low HP (2) > Hurt (1) > Knockback/Start (0)
      *************************************************************************/
     const VOICE_MANIFEST = {
       start:     [['voice-start.mp3', 'speaki.mp3']],
@@ -684,8 +746,8 @@
     const VoiceSys = {
       enabled: true,
       volume: 0.78,
-      resolved: {},      // category -> array of resolved URL strings
-      lastPlayed: {},    // category -> timestamp
+      resolved: {},
+      lastPlayed: {},
       currentAudio: null,
       currentPriority: -1,
 
@@ -708,12 +770,8 @@
         if (step >= list.length) return;
         const audio = new Audio();
         audio.preload = 'metadata';
-        audio.onloadedmetadata = () => {
-          this.resolved[cat][idx] = list[step];
-        };
-        audio.onerror = () => {
-          this.probeCandidate(cat, idx, list, step + 1);
-        };
+        audio.onloadedmetadata = () => { this.resolved[cat][idx] = list[step]; };
+        audio.onerror = () => { this.probeCandidate(cat, idx, list, step + 1); };
         audio.src = list[step];
       },
 
@@ -749,7 +807,7 @@
     };
 
     /*************************************************************************
-     * 2. WEB AUDIO SYNTH SFX (Separate from Voice Mute)
+     * 2. WEB AUDIO SYNTH SFX
      *************************************************************************/
     const SfxSys = {
       ctx: null,
@@ -891,7 +949,7 @@
     /*************************************************************************
      * 4. LOCALSTORAGE PERSISTENCE
      *************************************************************************/
-    const RECORDS_KEY = 'speaki_dark_demon_lord_v3';
+    const RECORDS_KEY = 'speaki_dark_demon_lord_v24';
     function getRecords() {
       try {
         const raw = localStorage.getItem(RECORDS_KEY);
@@ -901,6 +959,13 @@
     }
     function setRecords(r) {
       try { localStorage.setItem(RECORDS_KEY, JSON.stringify(r)); } catch (e) {}
+    }
+    function refreshStartRecords() {
+      const r = getRecords();
+      document.getElementById('bestTimeStart').textContent = fmtTime(r.bestTime || 0);
+      document.getElementById('bestLevelStart').textContent = r.bestLevel || 1;
+      document.getElementById('bestKillsStart').textContent = r.bestKills || 0;
+      document.getElementById('totalRunsStart').textContent = r.totalRuns || 0;
     }
 
     /*************************************************************************
@@ -929,22 +994,28 @@
     const keys = {};
     window.addEventListener('keydown', (e) => {
       keys[e.code] = true;
+
+      // Global Invincible Mode shortcut (G or I)
+      if (e.code === 'KeyG' || e.code === 'KeyI') {
+        toggleInvincible(true);
+        return;
+      }
+
       if (state.mode === 'LEVEL_UP') {
         if (e.key === '1') chooseUpgrade(0);
         if (e.key === '2') chooseUpgrade(1);
         if (e.key === '3') chooseUpgrade(2);
         return;
       }
-      if (e.code === 'KeyG') {
-        toggleInvincible();
+
+      if (state.mode === 'PLAYING' && e.code === 'Digit1') {
+        setSpeedIndex(0);
+      } else if (state.mode === 'PLAYING' && e.code === 'Digit2') {
+        setSpeedIndex(1);
+      } else if (state.mode === 'PLAYING' && e.code === 'Digit4') {
+        setSpeedIndex(2);
       } else if (e.code === 'KeyF' || e.code === 'KeyT') {
         cycleSpeed();
-      } else if (state.mode === 'PLAYING' && e.key === '1') {
-        setSpeedIndex(0);
-      } else if (state.mode === 'PLAYING' && e.key === '2') {
-        setSpeedIndex(1);
-      } else if (state.mode === 'PLAYING' && e.key === '4') {
-        setSpeedIndex(2);
       } else if (e.code === 'KeyV') {
         toggleVoice();
       } else if (e.code === 'KeyM') {
@@ -995,7 +1066,8 @@
     const FIXED_DT = 1 / 60;
     let speedIdx = 0;
     let showDmgNums = true;
-    let invincibleMode = false;
+    let invincibleMode = false; // Default false; toggle anytime via UI or G / I
+    let bannerTimer = null;
     let nextEnemyUid = 1;
     let state = {};
 
@@ -1018,7 +1090,7 @@
         choices: [],
         player: {
           x: 0, y: 0, vx: 0, vy: 0,
-          facing: 1, // 1 = right, -1 = left
+          facing: 1,
           radius: 21,
           hp: 120, maxHp: 120,
           speed: 220,
@@ -1028,13 +1100,12 @@
           demonTimer: 0, levelUpExprTimer: 0,
           barrierFlash: 0
         },
-        // Start with Dark Demon Aura Lv 1
         ab: {
           aura:      { lvl: 1, timer: 0 },
+          poison:    { lvl: 0, timer: 0 },
           spits:     { lvl: 0, timer: 0 },
           orbit:     { lvl: 0 },
           spikes:    { lvl: 0, timer: 0 },
-          poison:    { lvl: 0, timer: 0 },
           vacuum:    { lvl: 0, timer: 0 },
           armor:     { lvl: 0 },
           lifesteal: { lvl: 0 }
@@ -1081,30 +1152,42 @@
       };
     }
 
+    function getPoisonStats(lvl = state.ab.poison.lvl) {
+      if (lvl <= 0) return { pps: 0, cd: 99, radius: 0, slowPct: 0, maxHpPct: 0, dur: 6.0 };
+      const pps = 0.34 + (lvl - 1) * 0.09;
+      return {
+        pps,
+        cd: 1 / pps,
+        radius: 148 + (lvl - 1) * 24,
+        slowPct: Math.min(0.80, 0.30 + (lvl - 1) * 0.055),
+        maxHpPct: 3 + (lvl - 1) * 1.0, // Fixed % of enemy MAX HP per stack per tick
+        dur: 6.0
+      };
+    }
+
     function getSpitStats(lvl = state.ab.spits.lvl) {
       if (lvl <= 0) return { count: 0, pps: 0, cd: 99, range: 0, damage: 0, speed: 380, lifestealPct: 0 };
       const pps = 0.72 + (lvl - 1) * 0.15;
       return {
-        count: lvl, // +1 projectile per level
+        count: lvl,
         pps,
         cd: 1 / pps,
         range: 420 + (lvl - 1) * 55,
         damage: Math.round(22 + (lvl - 1) * 11 + Math.pow(lvl, 1.2) * 2.5),
         speed: Math.min(720, 380 + (lvl - 1) * 22),
-        lifestealPct: 5 + (lvl - 1) * 2.5 // Passive lifesteal starting at 5%
+        lifestealPct: 5 + (lvl - 1) * 2.5
       };
     }
 
     function getOrbitStats(lvl = state.ab.orbit.lvl) {
-      if (lvl <= 0) return { orbs: 0, spinSpeed: 0, radius: 0, damage: 0 };
-      // Lv 1 = 2 orbs, +1 per level up to strict MAX 10 at Lv 9
-      const orbs = Math.min(10, lvl + 1);
-      const baseSpin = 2.6;
-      const extraLvls = Math.max(0, lvl - 9); // Lv 10+ converts into +22% spin speed per level
-      const spinSpeed = baseSpin * Math.pow(1.22, extraLvls);
-      const radius = 84 + Math.min(lvl, 9) * 5 + extraLvls * 2.5;
+      if (lvl <= 0) return { orbs: 0, spinSpeed: 0, radius: 0, damage: 0, overdrive: false };
+      // Levels 1-10 add +1 orb per level up to strict cap of 10/10 orbs
+      const orbs = Math.min(10, lvl);
+      const extraLvls = Math.max(0, lvl - 10); // Lv 11+ OVERDRIVE
+      const spinSpeed = 2.6 * Math.pow(1.20, extraLvls);
+      const radius = 84 + Math.min(lvl, 10) * 4.5 + extraLvls * 2.5;
       const damage = Math.round(18 + (lvl - 1) * 10 + Math.pow(lvl, 1.2) * 2.5);
-      return { orbs, spinSpeed, radius, damage };
+      return { orbs, spinSpeed, radius, damage, overdrive: lvl > 10 };
     }
 
     function getSpikeStats(lvl = state.ab.spikes.lvl) {
@@ -1116,19 +1199,6 @@
         count: 2 + Math.floor(lvl * 0.75),
         radius: 52 + (lvl - 1) * 9,
         damage: Math.round(44 + (lvl - 1) * 24 + Math.pow(lvl, 1.28) * 5)
-      };
-    }
-
-    function getPoisonStats(lvl = state.ab.poison.lvl) {
-      if (lvl <= 0) return { pps: 0, cd: 99, radius: 0, slowPct: 0, maxHpPct: 0, dur: 6.0 };
-      const pps = 0.32 + (lvl - 1) * 0.09;
-      return {
-        pps,
-        cd: 1 / pps,
-        radius: 148 + (lvl - 1) * 24,
-        slowPct: Math.min(0.80, 0.30 + (lvl - 1) * 0.055),
-        maxHpPct: 3 + (lvl - 1) * 1.0, // Starts at 3% of enemy MAX HP per stack per tick
-        dur: 6.0
       };
     }
 
@@ -1144,20 +1214,15 @@
     }
 
     function getArmorStats(lvl = state.ab.armor.lvl) {
-      // Smooth asymptotic DR approaching 90%
       const dr = lvl <= 0 ? 0 : 0.90 * (1 - 1 / (1 + 0.22 * lvl));
-      return {
-        dr,
-        flat: lvl * 2.5,
-        bonusHp: lvl * 25
-      };
+      return { dr, flat: lvl * 2.5, bonusHp: lvl * 25 };
     }
 
-    function getBloodPactStats(lvl = state.ab.lifesteal.lvl) {
+    function getDrainStats(lvl = state.ab.lifesteal.lvl) {
       return {
         lifestealPct: lvl <= 0 ? 0 : 4 + (lvl - 1) * 2.5,
-        healEffMult: 1 + lvl * 0.12,
-        bonusHp: lvl * 15
+        regenPerSec: lvl <= 0 ? 0 : 1.0 + (lvl - 1) * 0.8,
+        healEffMult: 1 + lvl * 0.12
       };
     }
 
@@ -1170,44 +1235,42 @@
         }
       },
       {
+        key: 'poison', name: 'Toxic Slow Pulse', icon: '☠️', tag: 'Slow + MaxHP%',
+        desc: (l) => {
+          const c = getPoisonStats(l), n = getPoisonStats(l + 1);
+          return l === 0
+            ? `Venom wave (${n.pps.toFixed(2)}/s, ${n.radius}px) slows ${Math.round(n.slowPct*100)}% & inflicts stacking ${n.maxHpPct.toFixed(1)}% Max-HP/tick poison.`
+            : `Pulses/s: ${c.pps.toFixed(2)}→${n.pps.toFixed(2)} · Range: ${c.radius}→${n.radius}px · Poison: ${c.maxHpPct.toFixed(1)}%→${n.maxHpPct.toFixed(1)}% Max HP/stack.`;
+        }
+      },
+      {
         key: 'spits', name: 'Heat-Seeking Spits', icon: '🔥', tag: 'Homing + Leech',
         desc: (l) => {
           const c = getSpitStats(l), n = getSpitStats(l + 1);
           return l === 0
-            ? `Fires ${n.count} homing bolt (${n.pps.toFixed(2)}/s, ${n.range}px range, ${n.damage} DMG) with ${n.lifestealPct.toFixed(1)}% passive lifesteal.`
-            : `Bolts: ${c.count}→${n.count} · Shots/s: ${c.pps.toFixed(2)}→${n.pps.toFixed(2)} · Range: ${c.range}→${n.range}px · Leech: ${c.lifestealPct.toFixed(1)}%→${n.lifestealPct.toFixed(1)}%.`;
+            ? `Fires ${n.count} homing spit (${n.pps.toFixed(2)}/s, ${n.range}px range, ${n.damage} DMG) with ${n.lifestealPct.toFixed(1)}% passive lifesteal.`
+            : `Spits: ${c.count}→${n.count} · Shots/s: ${c.pps.toFixed(2)}→${n.pps.toFixed(2)} · Range: ${c.range}→${n.range}px · Leech: ${c.lifestealPct.toFixed(1)}%→${n.lifestealPct.toFixed(1)}%.`;
         }
       },
       {
-        key: 'orbit', name: 'Astral Orbitals', icon: '💠', tag: 'Orbiting Orbs',
+        key: 'orbit', name: 'Abyssal Orbitals', icon: '💠', tag: 'Orbiting Orbs',
         desc: (l) => {
           const c = getOrbitStats(l), n = getOrbitStats(l + 1);
-          if (l === 0) {
-            return `Summons ${n.orbs} cyan energy orbs orbiting Speaki (${n.damage} DMG, ${n.spinSpeed.toFixed(2)} rad/s). Max 10 orbs.`;
+          if (l === 0) return `Summons ${n.orbs} cyan orb orbiting Speaki (${n.damage} DMG, ${n.spinSpeed.toFixed(2)} rad/s). Cap: 10 orbs.`;
+          if (l < 10) {
+            const cap = n.orbs === 10 ? ' (10/10 MAX)' : '';
+            return `Orbs: ${c.orbs} → ${n.orbs}${cap} · DMG: ${c.damage} → ${n.damage} · Radius: ${Math.round(c.radius)} → ${Math.round(n.radius)}px.`;
           }
-          if (l < 9) {
-            const maxTag = n.orbs === 10 ? ' (MAX)' : '';
-            return `Orbs: ${c.orbs} → ${n.orbs}${maxTag} · DMG: ${c.damage} → ${n.damage} · Radius: ${Math.round(c.radius)} → ${Math.round(n.radius)}px.`;
-          }
-          return `Orbs: 10 (MAX) · Spin Speed: ${c.spinSpeed.toFixed(2)} → ${n.spinSpeed.toFixed(2)} rad/s (+22%) · DMG: ${c.damage} → ${n.damage}.`;
+          return `OVERDRIVE! Orbs: 10/10 · Spin: ${c.spinSpeed.toFixed(2)} → ${n.spinSpeed.toFixed(2)} rad/s · DMG: ${c.damage} → ${n.damage} · Radius: ${Math.round(n.radius)}px.`;
         }
       },
       {
-        key: 'spikes', name: 'Abyssal Spikes', icon: '⚔️', tag: 'Random Spikes',
+        key: 'spikes', name: 'Random Abyssal Spikes', icon: '⚔️', tag: 'Ground Burst',
         desc: (l) => {
           const c = getSpikeStats(l), n = getSpikeStats(l + 1);
           return l === 0
-            ? `Erupts ${n.count} ground spikes (${n.pps.toFixed(2)}/s, ${n.radius}px radius) for ${n.damage} AoE DMG.`
+            ? `Erupts ${n.count} jagged spikes (${n.pps.toFixed(2)}/s, ${n.radius}px radius) for ${n.damage} AoE DMG + knockback.`
             : `Casts/s: ${c.pps.toFixed(2)}→${n.pps.toFixed(2)} · Spikes: ${c.count}→${n.count} · Range: ${c.radius}→${n.radius}px · DMG: ${c.damage}→${n.damage}.`;
-        }
-      },
-      {
-        key: 'poison', name: 'Miasma Pulse', icon: '☠️', tag: 'Slow + MaxHP%',
-        desc: (l) => {
-          const c = getPoisonStats(l), n = getPoisonStats(l + 1);
-          return l === 0
-            ? `Toxic wave (${n.pps.toFixed(2)}/s, ${n.radius}px) slows ${Math.round(n.slowPct*100)}% & inflicts stacking ${n.maxHpPct.toFixed(1)}% Max-HP/tick poison.`
-            : `Pulses/s: ${c.pps.toFixed(2)}→${n.pps.toFixed(2)} · Range: ${c.radius}→${n.radius}px · Poison: ${c.maxHpPct.toFixed(1)}%→${n.maxHpPct.toFixed(1)}% Max HP/stack.`;
         }
       },
       {
@@ -1218,17 +1281,17 @@
         }
       },
       {
-        key: 'armor', name: 'Abyssal Aegis', icon: '🛡️', tag: 'Damage Reduction',
+        key: 'armor', name: 'Abyssal Ward', icon: '🛡️', tag: 'Damage Reduction',
         desc: (l) => {
           const c = getArmorStats(l), n = getArmorStats(l + 1);
           return `DR: ${Math.round(c.dr*100)}% → ${Math.round(n.dr*100)}% · Flat Armor: ${c.flat.toFixed(1)} → ${n.flat.toFixed(1)} · +25 Max HP.`;
         }
       },
       {
-        key: 'lifesteal', name: 'Blood Pact', icon: '🩸', tag: 'Damage → Heal',
+        key: 'lifesteal', name: 'Sanguine Drain', icon: '🩸', tag: 'Damage → Heal',
         desc: (l) => {
-          const c = getBloodPactStats(l), n = getBloodPactStats(l + 1);
-          return `All-DMG Lifesteal: ${c.lifestealPct.toFixed(1)}% → ${n.lifestealPct.toFixed(1)}% · Heal Eff: ${Math.round(c.healEffMult*100)}%→${Math.round(n.healEffMult*100)}% · +15 Max HP.`;
+          const c = getDrainStats(l), n = getDrainStats(l + 1);
+          return `All-DMG Lifesteal: ${c.lifestealPct.toFixed(1)}% → ${n.lifestealPct.toFixed(1)}% · Regen: ${c.regenPerSec.toFixed(1)}→${n.regenPerSec.toFixed(1)} HP/s.`;
         }
       }
     ];
@@ -1283,10 +1346,8 @@
       state.ab[m.key].lvl++;
       VoiceSys.play('upgrade');
 
-      // Apply Max HP bonuses cleanly
       let hpAdd = 6;
       if (m.key === 'armor') hpAdd += 25;
-      if (m.key === 'lifesteal') hpAdd += 15;
       state.player.maxHp += hpAdd;
       state.player.hp = Math.min(state.player.maxHp, state.player.hp + hpAdd + 10);
 
@@ -1309,8 +1370,37 @@
     }
 
     /*************************************************************************
-     * 7. COMBAT HELPERS (Damage, Lifesteal, Stacking Max-HP Poison, Spawner)
+     * 7. COMBAT HELPERS (damagePlayer with Invincible Guard, Stacking Poison)
      *************************************************************************/
+    function damagePlayer(rawDamage) {
+      // CRITICAL INVINCIBLE MODE GUARD: Immediately return with 0 damage,
+      // no hurt voice, no low-HP warning, no crying override, no shake, no death.
+      if (invincibleMode) return;
+
+      const p = state.player;
+      if (p.invulnTimer > 0) return;
+
+      const ar = getArmorStats();
+      const taken = Math.max(1, Math.round(Math.max(0, rawDamage - ar.flat) * (1 - ar.dr)));
+      p.hp -= taken;
+      p.hurtTimer = 0.45;
+      p.invulnTimer = 0.36;
+      if (ar.dr > 0.01) p.barrierFlash = 1.0;
+      state.screenShake = Math.max(state.screenShake, 5);
+      SfxSys.hurt();
+
+      if (p.hp / p.maxHp < 0.35 && p.hp > 0) VoiceSys.play('lowhp');
+      else VoiceSys.play('hurt');
+
+      spawnDmgNum(p.x, p.y - 22, `-${taken}`, '#ef4444', 15);
+
+      if (p.hp <= 0) {
+        p.hp = 0;
+        updateHUD();
+        endRun();
+      }
+    }
+
     function spawnDmgNum(x, y, text, color = '#ffffff', size = 13) {
       if (!showDmgNums) return;
       if (state.dmgNums.length > 95) state.dmgNums.shift();
@@ -1367,11 +1457,10 @@
       SfxSys.hit();
       spawnDmgNum(e.x, e.y - e.radius, `${dmg}`, isCrit ? '#fbbf24' : color, isCrit ? 17 : 13);
 
-      // Blood Pact + optional Heat-Seeking Spit passive lifesteal
-      const bp = getBloodPactStats();
-      const totalLsPct = bp.lifestealPct + extraLifestealPct;
+      const drn = getDrainStats();
+      const totalLsPct = drn.lifestealPct + extraLifestealPct;
       if (totalLsPct > 0) {
-        const healAmt = dmg * (totalLsPct / 100) * bp.healEffMult;
+        const healAmt = dmg * (totalLsPct / 100) * drn.healEffMult;
         if (state.siphonOrbs.length < 40) {
           state.siphonOrbs.push({
             x: e.x, y: e.y,
@@ -1389,7 +1478,11 @@
 
     function killEnemy(e) {
       state.kills++;
-      spawnParticles(e.x, e.y, e.isBoss ? '#f59e0b' : (e.elite ? '#ec4899' : e.color), e.isBoss ? 30 : 11, e.isBoss ? 230 : 130, e.isBoss ? 4.8 : 3.2);
+      spawnParticles(
+        e.x, e.y,
+        e.isBoss ? '#f59e0b' : (e.elite ? '#ec4899' : e.color),
+        e.isBoss ? 30 : 11, e.isBoss ? 230 : 130, e.isBoss ? 4.8 : 3.2
+      );
 
       if (e.isBoss) {
         VoiceSys.play('boss');
@@ -1400,7 +1493,7 @@
             val: 20 + state.threat * 6, r: 7.5, color: '#f59e0b', isHeal: i === 0
           });
         }
-        state.screenShake = Math.max(state.screenShake, 12);
+        state.screenShake = Math.max(state.screenShake, 10);
       } else {
         const isHeal = Math.random() < 0.035;
         const tierColor = isHeal ? '#4ade80' : (e.elite ? '#f59e0b' : (e.xpVal >= 3 ? '#c084fc' : '#38bdf8'));
@@ -1473,8 +1566,7 @@
         slowTimer: 0, slowMult: 1,
         poisonTimer: 0, poisonStacks: 0, poisonPctPerStack: 0, poisonTick: 0,
         orbHitCd: {},
-        dashCd: 2.5 + Math.random() * 2, dashTele: 0, dashTime: 0, dashVx: 0, dashVy: 0,
-        trailTimer: 0
+        dashCd: 2.5 + Math.random() * 2, dashTele: 0, dashTime: 0, dashVx: 0, dashVy: 0
       });
     }
 
@@ -1487,6 +1579,12 @@
       state.threat = 1 + Math.floor(state.time / 25);
 
       const p = state.player;
+
+      // Passive HP Regen from Sanguine Drain
+      const drn = getDrainStats();
+      if (drn.regenPerSec > 0 && p.hp < p.maxHp) {
+        p.hp = Math.min(p.maxHp, p.hp + drn.regenPerSec * dt);
+      }
 
       // Player movement
       let mx = 0, my = 0;
@@ -1548,20 +1646,20 @@
         state.ab.aura.timer += dt;
         if (state.ab.aura.timer >= au.cd) {
           state.ab.aura.timer -= au.cd;
-          p.demonTimer = Math.max(p.demonTimer, 0.5);
+          p.demonTimer = Math.max(p.demonTimer, 0.42);
           SfxSys.aura();
           state.waves.push({
-            x: p.x, y: p.y, r: 12, maxR: au.radius,
-            color: '#c084fc', fill: 'rgba(168,85,247,0.12)',
+            x: p.x, y: p.y, r: 10, maxR: au.radius,
+            color: '#a855f7', fill: 'rgba(168, 85, 247, 0.14)',
             lw: 5, life: 0.34, maxLife: 0.34
           });
           for (const e of state.enemies) {
             const dx = e.x - p.x, dy = e.y - p.y;
             const d = Math.hypot(dx, dy);
             if (d <= au.radius + e.radius) {
-              damageEnemy(e, au.damage, '#e879f9', false);
+              damageEnemy(e, au.damage, '#d8b4fe', false);
               if (d > 1) {
-                const kb = 28 * (1 - e.kbResist);
+                const kb = 14 * (1 - e.kbResist);
                 e.x += (dx / d) * kb;
                 e.y += (dy / d) * kb;
               }
@@ -1570,7 +1668,32 @@
         }
       }
 
-      // --- Ability 2: Heat-Seeking Spits (with Passive Lifesteal) ---
+      // --- Ability 2: Toxic Slow Pulse (Slow + Stacking Max-HP% Poison) ---
+      if (state.ab.poison.lvl > 0) {
+        const po = getPoisonStats();
+        state.ab.poison.timer += dt;
+        if (state.ab.poison.timer >= po.cd) {
+          state.ab.poison.timer -= po.cd;
+          p.demonTimer = Math.max(p.demonTimer, 0.45);
+          SfxSys.poison();
+          state.waves.push({
+            x: p.x, y: p.y, r: 12, maxR: po.radius,
+            color: '#22c55e', fill: 'rgba(34, 197, 94, 0.10)',
+            lw: 6, life: 0.45, maxLife: 0.45
+          });
+          for (const e of state.enemies) {
+            if (Math.hypot(e.x - p.x, e.y - p.y) <= po.radius + e.radius) {
+              e.slowTimer = Math.max(e.slowTimer, po.dur);
+              e.slowMult = Math.min(e.slowMult, 1 - po.slowPct);
+              e.poisonStacks = (e.poisonStacks || 0) + 1;
+              e.poisonPctPerStack = Math.max(e.poisonPctPerStack || 0, po.maxHpPct);
+              e.poisonTimer = po.dur;
+            }
+          }
+        }
+      }
+
+      // --- Ability 3: Heat-Seeking Spits (with Passive Lifesteal) ---
       if (state.ab.spits.lvl > 0 && state.enemies.length > 0) {
         const sp = getSpitStats();
         state.ab.spits.timer += dt;
@@ -1592,7 +1715,7 @@
         }
       }
 
-      // --- Ability 3: Astral Orbitals (Cyan Orbs, Max 10 -> Infinite Spin Speed) ---
+      // --- Ability 4: Abyssal Orbitals (Cyan Orbs, Cap 10 -> Overdrive Speed) ---
       if (state.ab.orbit.lvl > 0) {
         const ob = getOrbitStats();
         state.orbitAngle += ob.spinSpeed * dt;
@@ -1628,7 +1751,7 @@
         }
       }
 
-      // --- Ability 4: Abyssal Spikes ---
+      // --- Ability 5: Random Abyssal Spikes ---
       if (state.ab.spikes.lvl > 0 && state.enemies.length > 0) {
         const sk = getSpikeStats();
         state.ab.spikes.timer += dt;
@@ -1648,33 +1771,7 @@
         }
       }
 
-      // --- Ability 5: Miasma Pulse (Slow + Stacking Max-HP% Poison) ---
-      if (state.ab.poison.lvl > 0) {
-        const po = getPoisonStats();
-        state.ab.poison.timer += dt;
-        if (state.ab.poison.timer >= po.cd) {
-          state.ab.poison.timer -= po.cd;
-          p.demonTimer = Math.max(p.demonTimer, 0.45);
-          SfxSys.poison();
-          state.waves.push({
-            x: p.x, y: p.y, r: 12, maxR: po.radius,
-            color: '#22c55e', fill: 'rgba(34,197,94,0.1)',
-            lw: 6, life: 0.45, maxLife: 0.45
-          });
-          for (const e of state.enemies) {
-            if (Math.hypot(e.x - p.x, e.y - p.y) <= po.radius + e.radius) {
-              e.slowTimer = Math.max(e.slowTimer, po.dur);
-              e.slowMult = Math.min(e.slowMult, 1 - po.slowPct);
-              // Infinite poison stacking & refresh 6s duration
-              e.poisonStacks = (e.poisonStacks || 0) + 1;
-              e.poisonPctPerStack = Math.max(e.poisonPctPerStack || 0, po.maxHpPct);
-              e.poisonTimer = po.dur;
-            }
-          }
-        }
-      }
-
-      // --- Ability 6: Soul Vacuum (Periodic Pulse + Pickup Radius) ---
+      // --- Ability 6: Soul Vacuum ---
       if (state.ab.vacuum.lvl > 0) {
         const vs = getVacuumStats();
         state.ab.vacuum.timer += dt;
@@ -1790,7 +1887,7 @@
               e.lungeTime = 0.42;
               e.lungeVx = (dx / d) * e.speed * 3.4;
               e.lungeVy = (dy / d) * e.speed * 3.4;
-              state.screenShake = Math.max(state.screenShake, 7);
+              if (!invincibleMode) state.screenShake = Math.max(state.screenShake, 7);
             }
           } else if (e.lungeTime > 0) {
             e.lungeTime -= dt;
@@ -1820,31 +1917,16 @@
             e.y += ((dy / d) + (dx / d) * perp) * e.speed * spdMult * dt;
             e.dashCd -= dt;
             if (e.dashCd <= 0 && d < 240) { e.dashCd = 3.6; e.dashTele = 0.35; }
-        // Contact damage with Abyssal Aegis DR + Flat Armor (bypassed in Invincible Mode)
-        if (d < p.radius + e.radius - 3 && p.invulnTimer <= 0) {
-          if (invincibleMode) {
-            // Keep HP full, no hurt voice, no crying face, no screen shake
-            p.hp = p.maxHp;
-            p.hurtTimer = 0;
-            continue;
           }
-          const ar = getArmorStats();
-          const taken = Math.max(1, Math.round(Math.max(0, e.damage - ar.flat) * (1 - ar.dr)));
-          p.hp -= taken;
-          p.hurtTimer = 0.45;
-          p.invulnTimer = 0.36;
-          if (ar.dr > 0.01) p.barrierFlash = 1.0;
-          state.screenShake = Math.max(state.screenShake, 5);
-          SfxSys.hurt();
-          if (p.hp / p.maxHp < 0.35 && p.hp > 0) VoiceSys.play('lowhp');
-          else VoiceSys.play('hurt');
-          spawnDmgNum(p.x, p.y - 22, `-${taken}`, '#ef4444', 15);
-          if (p.hp <= 0) {
-            p.hp = 0;
-            updateHUD();
-            endRun();
-            return;
-          }
+        } else {
+          e.x += (dx / d) * e.speed * spdMult * dt;
+          e.y += (dy / d) * e.speed * spdMult * dt;
+        }
+
+        // Contact damage routed through damagePlayer()
+        if (d < p.radius + e.radius - 3) {
+          damagePlayer(e.damage);
+          if (state.mode !== 'PLAYING') return;
         }
       }
 
@@ -1964,12 +2046,51 @@
       const moving = Math.hypot(p.vx, p.vy) > 6;
       const crawlToggle = Math.floor(p.crawlDist / 26) % 2 === 1;
       let key = 'speakiHappy';
+      // Never show crying expression while invincibleMode is ON
       if (!invincibleMode && (p.hurtTimer > 0 || p.hp / p.maxHp < 0.35)) key = 'speakiCrying';
       else if (p.levelUpExprTimer > 0) key = 'speakiLevelUp';
       else if (p.demonTimer > 0) key = 'speakiDemon';
       else if (moving && crawlToggle) key = 'speakiCrawl';
 
       const asset = ASSETS[key] && ASSETS[key].loaded ? ASSETS[key] : (ASSETS.speakiHappy.loaded ? ASSETS.speakiHappy : null);
+
+      // Pulsing, rotating golden-violet rune halo ring when Invincible Mode is ON
+      if (invincibleMode) {
+        c.save();
+        c.translate(p.x, p.y);
+        const pulse = 1 + Math.sin(state.time * 4.8) * 0.06;
+        const haloR = (p.radius + 18) * pulse;
+
+        const grad = c.createRadialGradient(0, 0, p.radius * 0.3, 0, 0, haloR + 10);
+        grad.addColorStop(0, 'rgba(250, 204, 21, 0.05)');
+        grad.addColorStop(0.68, 'rgba(168, 85, 247, 0.22)');
+        grad.addColorStop(1, 'rgba(250, 204, 21, 0)');
+        c.fillStyle = grad;
+        c.beginPath();
+        c.arc(0, 0, haloR + 10, 0, Math.PI * 2);
+        c.fill();
+
+        c.rotate(state.time * 1.3);
+        c.strokeStyle = 'rgba(253, 224, 71, 0.9)';
+        c.lineWidth = 2.5;
+        c.setLineDash([9, 6]);
+        c.shadowColor = '#facc15';
+        c.shadowBlur = 14;
+        c.beginPath();
+        c.arc(0, 0, haloR, 0, Math.PI * 2);
+        c.stroke();
+
+        c.rotate(-state.time * 2.6);
+        c.strokeStyle = 'rgba(192, 132, 252, 0.85)';
+        c.lineWidth = 1.8;
+        c.setLineDash([5, 8]);
+        c.shadowColor = '#a855f7';
+        c.shadowBlur = 10;
+        c.beginPath();
+        c.arc(0, 0, haloR - 6, 0, Math.PI * 2);
+        c.stroke();
+        c.restore();
+      }
 
       c.save();
       c.translate(p.x, p.y);
@@ -1985,7 +2106,6 @@
 
       c.rotate(tilt);
       if (asset) {
-        // speaki-demon.png faces LEFT natively, so flip horizontally relative to the other 4
         const flipX = asset.flipDefault ? -p.facing : p.facing;
         c.scale(flipX * sx, sy);
         const size = p.radius * 3.25;
@@ -1996,55 +2116,6 @@
       }
       c.restore();
 
-      // Invincible Mode: Pulsing golden-violet divine/demonic rune barrier halo
-      if (invincibleMode) {
-        const pulse = Math.sin(state.time * 4.2) * 3;
-        const haloR = p.radius + 17 + pulse;
-        c.save();
-        c.translate(p.x, p.y);
-
-        // Soft golden-violet inner aura fill
-        const grad = c.createRadialGradient(0, 0, p.radius * 0.4, 0, 0, haloR + 6);
-        grad.addColorStop(0, 'rgba(250, 204, 21, 0.02)');
-        grad.addColorStop(0.72, 'rgba(168, 85, 247, 0.12)');
-        grad.addColorStop(1, 'rgba(250, 204, 21, 0.28)');
-        c.fillStyle = grad;
-        c.beginPath();
-        c.arc(0, 0, haloR + 4, 0, Math.PI * 2);
-        c.fill();
-
-        // Outer glowing gold ring
-        c.strokeStyle = 'rgba(253, 224, 71, 0.82)';
-        c.lineWidth = 2.4;
-        c.shadowColor = '#f59e0b';
-        c.shadowBlur = 14;
-        c.beginPath();
-        c.arc(0, 0, haloR, 0, Math.PI * 2);
-        c.stroke();
-
-        // Rotating dashed violet rune ring + 6 diamond nodes
-        c.rotate(state.time * 1.15);
-        c.strokeStyle = 'rgba(216, 180, 254, 0.72)';
-        c.lineWidth = 1.6;
-        c.setLineDash([7, 7]);
-        c.beginPath();
-        c.arc(0, 0, haloR - 5, 0, Math.PI * 2);
-        c.stroke();
-        c.setLineDash([]);
-
-        c.fillStyle = '#fef08a';
-        for (let k = 0; k < 6; k++) {
-          const a = (k / 6) * Math.PI * 2;
-          const rx = Math.cos(a) * haloR;
-          const ry = Math.sin(a) * haloR;
-          c.beginPath();
-          c.arc(rx, ry, 2.6, 0, Math.PI * 2);
-          c.fill();
-        }
-        c.restore();
-      }
-
-      // Abyssal Aegis barrier flash
       if (p.barrierFlash > 0) {
         c.save();
         c.strokeStyle = `rgba(192,132,252,${p.barrierFlash})`;
@@ -2122,7 +2193,6 @@
       }
       c.restore();
 
-      // Poison stack badge (☠×N) above poisoned enemies
       if (e.poisonStacks > 0) {
         c.font = '800 11px system-ui, sans-serif';
         c.textAlign = 'center';
@@ -2240,7 +2310,7 @@
       // Player (Speaki)
       drawSpeakiSprite(ctx, state.player);
 
-      // Astral Orbitals (Bright Cyan-Aqua Orbs + Luminous Comet Trails)
+      // Abyssal Orbitals (Electric Cyan Orbs + Smooth Curved Trails)
       if (state.ab.orbit.lvl > 0) {
         const ob = getOrbitStats();
         const p = state.player;
@@ -2271,7 +2341,7 @@
         }
       }
 
-      // Heat-Seeking Spits (Magenta/Crimson)
+      // Heat-Seeking Spits
       for (const pr of state.projectiles) {
         if (pr.trail.length > 1) {
           ctx.save();
@@ -2353,7 +2423,7 @@
     }
 
     /*************************************************************************
-     * 11. HUD, MODALS & CONTROLS
+     * 11. HUD, INVINCIBLE UI SYNC, MODALS & CONTROLS
      *************************************************************************/
     function fmtTime(s) {
       const m = Math.floor(s / 60).toString().padStart(2, '0');
@@ -2367,55 +2437,62 @@
       document.getElementById('hudLevel').textContent = `LVL ${p.level}`;
       document.getElementById('hudXpText').textContent = `${Math.floor(p.xp)} / ${p.xpToNext} XP`;
 
+      const hpWrap = document.getElementById('hpBarWrap');
       const hpFill = document.getElementById('hpFill');
-      const hpWrap = hpFill.parentElement;
+      const hpText = document.getElementById('hudHpText');
       if (invincibleMode) {
+        hpWrap.classList.add('hp-invincible');
+        hpFill.classList.add('hp-fill-invincible');
+        hpText.classList.add('hp-text-invincible');
         hpFill.style.width = '100%';
-        hpFill.classList.add('hp-invincible');
-        hpWrap.classList.add('hp-wrap-invincible');
-        document.getElementById('hudHpText').textContent = `✨ INVINCIBLE (${p.maxHp} HP)`;
+        hpText.textContent = '✨ INVINCIBLE';
       } else {
+        hpWrap.classList.remove('hp-invincible');
+        hpFill.classList.remove('hp-fill-invincible');
+        hpText.classList.remove('hp-text-invincible');
         hpFill.style.width = `${Math.max(0, (p.hp / p.maxHp) * 100)}%`;
-        hpFill.classList.remove('hp-invincible');
-        hpWrap.classList.remove('hp-wrap-invincible');
-        document.getElementById('hudHpText').textContent = `${Math.ceil(p.hp)} / ${p.maxHp} HP`;
+        hpText.textContent = `${Math.ceil(p.hp)} / ${Math.ceil(p.maxHp)} HP`;
       }
 
-      document.getElementById('hudDR').textContent = `${Math.round(getArmorStats().dr * 100)}%`;
-      document.getElementById('hudLS').textContent = `${getBloodPactStats().lifestealPct.toFixed(1)}%`;
+      const ar = getArmorStats();
+      const drn = getDrainStats();
+      document.getElementById('hudDR').textContent = `${Math.round(ar.dr * 100)}%`;
+      document.getElementById('hudLS').textContent = `${drn.lifestealPct.toFixed(1)}%`;
+      document.getElementById('hudVacBadge').classList.toggle('hidden', state.vacuumActiveTimer <= 0);
+
       document.getElementById('hudTimer').textContent = fmtTime(state.time);
       document.getElementById('hudKills').textContent = state.kills;
       document.getElementById('hudThreat').textContent = state.threat;
-      document.getElementById('hudInvBadge').classList.toggle('hidden', !invincibleMode);
-      document.getElementById('hudVacBadge').classList.toggle('hidden', state.vacuumActiveTimer <= 0);
     }
 
-    function syncInvincibleButtons() {
-      const label = invincibleMode ? '✨ Invincible: ON' : '🛡️ Invincible: OFF';
-      ['btnInvincibleHud', 'btnInvincibleStart', 'btnInvinciblePause'].forEach((id) => {
+    function showStatusBanner(text, isOn) {
+      const el = document.getElementById('statusBanner');
+      el.textContent = text;
+      el.className = isOn ? 'banner-on show' : 'banner-off show';
+      if (bannerTimer) clearTimeout(bannerTimer);
+      bannerTimer = setTimeout(() => { el.classList.remove('show'); }, 2200);
+    }
+
+    function syncInvincibleUI() {
+      const label = invincibleMode ? '✨ INVINCIBLE: ON' : '🛡️ INVINCIBLE: OFF';
+      ['btnInvincible', 'btnInvincibleStart', 'btnInvinciblePause'].forEach((id) => {
         const el = document.getElementById(id);
         if (!el) return;
-        el.textContent = label;
+        el.textContent = id === 'btnInvincibleStart' ? `${label} (Idle Test Mode)` : label;
         el.classList.toggle('btn-invincible-on', invincibleMode);
       });
+      if (state.player) updateHUD();
     }
 
-    function toggleInvincible() {
+    function toggleInvincible(showBanner = true) {
       invincibleMode = !invincibleMode;
-      if (invincibleMode && state.player) {
-        state.player.hp = state.player.maxHp;
-        state.player.hurtTimer = 0;
+      syncInvincibleUI();
+      if (showBanner) {
+        showStatusBanner(
+          invincibleMode ? '✨ INVINCIBLE MODE: ON (0 Damage)' : '🛡️ INVINCIBLE MODE: OFF',
+          invincibleMode
+        );
       }
-      syncInvincibleButtons();
-      if (state.mode === 'PLAYING' || state.mode === 'PAUSED') updateHUD();
-    }
-
-    function refreshStartRecords() {
-      const r = getRecords();
-      document.getElementById('bestTimeStart').textContent = fmtTime(r.bestTime);
-      document.getElementById('bestLevelStart').textContent = r.bestLevel;
-      document.getElementById('bestKillsStart').textContent = r.bestKills;
-      document.getElementById('totalRunsStart').textContent = r.totalRuns || 0;
     }
 
     function setSpeedIndex(idx) {
@@ -2428,22 +2505,6 @@
 
     function cycleSpeed() {
       setSpeedIndex((speedIdx + 1) % SPEED_STEPS.length);
-    }
-
-    function refreshStartRecords() {
-      const r = getRecords();
-      document.getElementById('bestTimeStart').textContent = fmtTime(r.bestTime);
-      document.getElementById('bestLevelStart').textContent = r.bestLevel;
-      document.getElementById('bestKillsStart').textContent = r.bestKills;
-      document.getElementById('totalRunsStart').textContent = r.totalRuns || 0;
-    }
-
-    function cycleSpeed() {
-      speedIdx = (speedIdx + 1) % SPEED_STEPS.length;
-      const mult = SPEED_STEPS[speedIdx];
-      const btn = document.getElementById('btnSpeed');
-      btn.textContent = `${mult}x`;
-      btn.classList.toggle('btn-speed-4x', mult === 4);
     }
 
     function toggleVoice() {
@@ -2466,10 +2527,7 @@
       state = createState();
       seedEmbers();
       state.mode = 'PLAYING';
-      speedIdx = 0;
-      const btnSpd = document.getElementById('btnSpeed');
-      btnSpd.textContent = '1x';
-      btnSpd.classList.remove('btn-speed-4x');
+      setSpeedIndex(0);
 
       ['startScreen', 'pauseScreen', 'gameOverScreen', 'levelUpScreen', 'assetsModal'].forEach((id) => {
         document.getElementById(id).classList.add('hidden');
@@ -2477,6 +2535,7 @@
       document.getElementById('hud').classList.remove('hidden');
       document.getElementById('abilityBar').classList.remove('hidden');
       renderAbilityBar();
+      syncInvincibleUI();
       updateHUD();
       VoiceSys.play('start');
     }
@@ -2533,13 +2592,13 @@
     document.getElementById('btnRestartGO').addEventListener('click', startRun);
     document.getElementById('btnPause').addEventListener('click', togglePause);
     document.getElementById('btnResume').addEventListener('click', togglePause);
-    document.getElementById('btnInvincibleHud').addEventListener('click', toggleInvincible);
-    document.getElementById('btnInvincibleStart').addEventListener('click', toggleInvincible);
-    document.getElementById('btnInvinciblePause').addEventListener('click', toggleInvincible);
     document.getElementById('btnSpritesStart').addEventListener('click', openAssetsModal);
     document.getElementById('btnSpritesHud').addEventListener('click', openAssetsModal);
     document.getElementById('btnSpritesPause').addEventListener('click', openAssetsModal);
     document.getElementById('btnCloseAssets').addEventListener('click', closeAssetsModal);
+    document.getElementById('btnInvincible').addEventListener('click', () => toggleInvincible(true));
+    document.getElementById('btnInvincibleStart').addEventListener('click', () => toggleInvincible(true));
+    document.getElementById('btnInvinciblePause').addEventListener('click', () => toggleInvincible(true));
     document.getElementById('btnSpeed').addEventListener('click', cycleSpeed);
     document.getElementById('btnVoice').addEventListener('click', toggleVoice);
     document.getElementById('btnSfx').addEventListener('click', toggleSfx);
@@ -2576,8 +2635,8 @@
     window.onload = () => {
       initAssets();
       VoiceSys.init();
-      syncInvincibleButtons();
       refreshStartRecords();
+      syncInvincibleUI();
       lastTs = performance.now();
       requestAnimationFrame(frame);
     };
