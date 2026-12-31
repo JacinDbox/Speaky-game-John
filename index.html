@@ -6,16 +6,17 @@
   <title>SPEAKI: Dark Demon Lord</title>
   <style>
     :root {
-      --bg-abyss: #0a0710;
-      --panel-border: rgba(168, 85, 247, 0.4);
-      --text-main: #f4f0fc;
-      --text-muted: #b4a5cf;
+      --bg-abyss: #0a0712;
+      --panel-bg: rgba(18, 12, 28, 0.94);
+      --panel-border: rgba(168, 85, 247, 0.42);
+      --text-main: #f5f0ff;
+      --text-muted: #b6a6d4;
       --violet: #a855f7;
-      --violet-bright: #c084fc;
+      --violet-bright: #d8b4fe;
       --crimson: #ef4444;
       --emerald: #22c55e;
-      --cyan: #22d3ee;
       --gold: #f59e0b;
+      --cyan: #22d3ee;
     }
 
     * {
@@ -51,17 +52,17 @@
 
     /* Gothic Panels & Buttons */
     .gothic-panel {
-      background: linear-gradient(165deg, rgba(28, 18, 45, 0.96), rgba(11, 8, 18, 0.98));
+      background: linear-gradient(165deg, rgba(28, 18, 46, 0.97), rgba(11, 8, 18, 0.98));
       border: 1px solid var(--panel-border);
       border-radius: 18px;
-      box-shadow: 0 14px 48px rgba(0, 0, 0, 0.78), 0 0 34px rgba(147, 51, 234, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: 0 14px 48px rgba(0, 0, 0, 0.82), 0 0 36px rgba(147, 51, 234, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       backdrop-filter: blur(8px);
     }
 
     .btn-primary {
       background: linear-gradient(135deg, #7e22ce, #a855f7);
       color: #fff;
-      border: 1px solid rgba(233, 213, 255, 0.48);
+      border: 1px solid rgba(233, 213, 255, 0.45);
       border-radius: 12px;
       padding: 12px 22px;
       font-weight: 800;
@@ -69,34 +70,50 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 4px 20px rgba(168, 85, 247, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-      transition: transform 0.13s ease, filter 0.13s ease, box-shadow 0.13s ease;
+      box-shadow: 0 4px 20px rgba(168, 85, 247, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
     }
     .btn-primary:hover {
       filter: brightness(1.12);
       transform: translateY(-1px);
-      box-shadow: 0 6px 26px rgba(168, 85, 247, 0.65);
+      box-shadow: 0 6px 26px rgba(168, 85, 247, 0.68);
     }
     .btn-primary:active { transform: translateY(1px) scale(0.98); }
 
     .btn-secondary {
       background: rgba(32, 22, 50, 0.9);
       color: var(--text-main);
-      border: 1px solid rgba(168, 85, 247, 0.35);
+      border: 1px solid rgba(168, 85, 247, 0.36);
       border-radius: 10px;
-      padding: 6px 10px;
+      padding: 7px 11px;
       font-weight: 700;
       font-size: 12px;
       cursor: pointer;
-      transition: background 0.13s ease, border-color 0.13s ease, transform 0.1s ease;
-      white-space: nowrap;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
     }
     .btn-secondary:hover {
-      background: rgba(56, 36, 86, 0.95);
+      background: rgba(56, 36, 86, 0.94);
       border-color: var(--violet-bright);
     }
     .btn-secondary:active { transform: scale(0.96); }
-    .btn-muted { opacity: 0.55; border-color: rgba(148, 163, 184, 0.3); }
+
+    .btn-speed-4x {
+      background: linear-gradient(135deg, #b91c1c, #d97706) !important;
+      border-color: #fde047 !important;
+      color: #fff !important;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.65);
+    }
+    .btn-invincible-on {
+      background: linear-gradient(135deg, #9333ea, #f59e0b) !important;
+      border-color: #fef08a !important;
+      color: #fff !important;
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+    }
+    .btn-muted {
+      opacity: 0.55;
+      border-color: rgba(239, 68, 68, 0.45);
+    }
 
     /* Top HUD */
     #hud {
@@ -115,7 +132,7 @@
       width: 100%;
       height: 18px;
       background: rgba(0, 0, 0, 0.8);
-      border: 1px solid rgba(168, 85, 247, 0.45);
+      border: 1px solid rgba(168, 85, 247, 0.48);
       border-radius: 999px;
       overflow: hidden;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
@@ -123,7 +140,7 @@
     #xpFill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #7e22ce, #a855f7, #22d3ee);
+      background: linear-gradient(90deg, #7e22ce, #a855f7, #38bdf8);
       transition: width 0.12s ease;
       border-radius: 999px;
     }
@@ -148,10 +165,14 @@
       gap: 8px;
     }
 
-    .hp-cluster { display: flex; flex-direction: column; gap: 4px; }
+    .hp-cluster {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
     .hp-bar-wrap {
       position: relative;
-      width: 215px;
+      width: 220px;
       max-width: 48vw;
       height: 22px;
       background: rgba(0, 0, 0, 0.84);
@@ -163,7 +184,20 @@
       height: 100%;
       width: 100%;
       background: linear-gradient(90deg, #b91c1c, #ef4444, #fb7185);
-      transition: width 0.09s ease;
+      transition: width 0.08s ease;
+    }
+    #hpFill.hp-invincible {
+      background: linear-gradient(90deg, #9333ea, #f59e0b, #fef08a, #f59e0b, #9333ea);
+      background-size: 220% 100%;
+      animation: invincibleShimmer 1.8s linear infinite;
+    }
+    .hp-bar-wrap.hp-wrap-invincible {
+      border-color: rgba(250, 204, 21, 0.9);
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.5);
+    }
+    @keyframes invincibleShimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 220% 50%; }
     }
     .hp-text {
       position: absolute;
@@ -187,24 +221,25 @@
       padding: 2px 7px;
       border-radius: 6px;
       background: rgba(15, 10, 24, 0.84);
-      border: 1px solid rgba(168, 85, 247, 0.35);
+      border: 1px solid rgba(168, 85, 247, 0.36);
       color: #e9d5ff;
     }
-    .badge-ls { border-color: rgba(34, 197, 94, 0.45); color: #bbf7d0; }
-    .badge-vac { border-color: rgba(245, 158, 11, 0.75); color: #fde68a; animation: pulseAnim 0.9s infinite; }
+    .badge-ls { border-color: rgba(34, 197, 94, 0.48); color: #bbf7d0; }
+    .badge-vac { border-color: rgba(34, 211, 238, 0.78); color: #a5f3fc; animation: pulseAnim 0.9s infinite; }
+    .badge-inv { border-color: rgba(250, 204, 21, 0.85); color: #fef08a; background: rgba(120, 53, 15, 0.65); box-shadow: 0 0 10px rgba(250, 204, 21, 0.45); }
 
     .center-stats {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 12px;
       background: rgba(12, 9, 18, 0.82);
       border: 1px solid rgba(168, 85, 247, 0.32);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 800;
     }
-    .stat-sep { width: 1px; height: 13px; background: rgba(168, 85, 247, 0.32); }
+    .stat-sep { width: 1px; height: 14px; background: rgba(168, 85, 247, 0.32); }
 
     .hud-controls {
       pointer-events: auto;
@@ -236,7 +271,7 @@
     .boss-bar-bg {
       width: 100%;
       height: 12px;
-      background: rgba(0, 0, 0, 0.86);
+      background: rgba(0, 0, 0, 0.88);
       border: 1px solid rgba(245, 158, 11, 0.7);
       border-radius: 999px;
       overflow: hidden;
@@ -248,7 +283,7 @@
       transition: width 0.08s linear;
     }
 
-    /* Bottom 8-Ability Dock */
+    /* Bottom 8-Ability Bar */
     #abilityBar {
       position: fixed;
       bottom: 10px;
@@ -273,13 +308,12 @@
       padding: 4px 8px;
       border-radius: 8px;
       background: rgba(34, 24, 52, 0.85);
-      border: 1px solid rgba(168, 85, 247, 0.34);
+      border: 1px solid rgba(168, 85, 247, 0.32);
       font-size: 12px;
       font-weight: 800;
       white-space: nowrap;
     }
     .ab-slot.inactive { opacity: 0.36; }
-    .ab-slot.overdrive { border-color: rgba(34, 211, 238, 0.75); box-shadow: 0 0 10px rgba(34, 211, 238, 0.3); }
     .ab-lvl { font-size: 11px; color: #fcd34d; }
 
     /* Modals */
@@ -292,7 +326,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
 
     .modal-box {
@@ -303,7 +337,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 15px;
       max-height: 92vh;
       overflow-y: auto;
     }
@@ -313,7 +347,7 @@
       font-size: clamp(30px, 6vw, 46px);
       font-weight: 900;
       color: #fff;
-      text-shadow: 0 0 24px rgba(168, 85, 247, 0.78);
+      text-shadow: 0 0 24px rgba(168, 85, 247, 0.8);
     }
     .title-sub {
       margin: 2px 0 0;
@@ -327,18 +361,21 @@
     .records-grid {
       width: 100%;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      padding: 11px;
-      background: rgba(0, 0, 0, 0.44);
+      padding: 12px;
+      background: rgba(0, 0, 0, 0.45);
       border-radius: 12px;
       border: 1px solid rgba(168, 85, 247, 0.24);
     }
+    @media (max-width: 480px) {
+      .records-grid { grid-template-columns: repeat(2, 1fr); }
+    }
     .rec-label { font-size: 10px; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
-    .rec-val { font-size: 16px; font-weight: 900; margin-top: 2px; }
+    .rec-val { font-size: 15px; font-weight: 900; margin-top: 2px; }
 
-    /* Level-Up Cards */
-    .upgrade-modal { max-width: 840px; }
+    /* Upgrade Cards */
+    .upgrade-modal { max-width: 820px; }
     .cards-grid {
       width: 100%;
       display: grid;
@@ -349,7 +386,7 @@
       .cards-grid { grid-template-columns: 1fr; }
     }
     .upgrade-card {
-      background: linear-gradient(165deg, rgba(36, 24, 58, 0.96), rgba(15, 10, 26, 0.98));
+      background: linear-gradient(165deg, rgba(35, 24, 58, 0.96), rgba(15, 10, 26, 0.98));
       border: 1px solid rgba(168, 85, 247, 0.42);
       border-radius: 14px;
       padding: 15px;
@@ -359,11 +396,11 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 9px;
-      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+      gap: 10px;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .upgrade-card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-4px);
       border-color: var(--violet-bright);
       box-shadow: 0 10px 28px rgba(168, 85, 247, 0.38);
     }
@@ -382,22 +419,22 @@
       text-transform: uppercase;
       padding: 3px 8px;
       border-radius: 999px;
-      background: rgba(0, 0, 0, 0.55);
-      border: 1px solid rgba(192, 132, 252, 0.4);
+      background: rgba(0, 0, 0, 0.58);
+      border: 1px solid rgba(192, 132, 252, 0.42);
       color: #e9d5ff;
     }
-    .card-name { font-size: 15px; font-weight: 800; color: #fff; display: flex; justify-content: space-between; gap: 6px; }
-    .card-desc { font-size: 12px; color: #d8cbed; line-height: 1.48; margin: 4px 0 0; }
+    .card-name { font-size: 15px; font-weight: 800; color: #fff; display: flex; justify-content: space-between; }
+    .card-desc { font-size: 12px; color: #d8cbed; line-height: 1.48; margin: 5px 0 0; }
     .card-lvl {
       font-size: 11px;
       font-weight: 800;
       color: #fcd34d;
       border-top: 1px solid rgba(168, 85, 247, 0.24);
-      padding-top: 7px;
+      padding-top: 8px;
       text-transform: uppercase;
     }
 
-    /* Assets Modal */
+    /* Assets Modal & Game Over Summary */
     .assets-list {
       width: 100%;
       display: flex;
@@ -421,18 +458,27 @@
     .asset-status-ok { color: #4ade80; font-weight: 700; font-size: 11px; }
     .asset-status-fb { color: #fbbf24; font-weight: 700; font-size: 11px; }
 
-    /* Build summary chips on Game Over */
-    .build-summary {
+    .go-abilities {
       width: 100%;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
+    }
+    @media (max-width: 480px) {
+      .go-abilities { grid-template-columns: repeat(2, 1fr); }
+    }
+    .go-ab-chip {
+      padding: 6px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      font-size: 11px;
+      font-weight: 700;
     }
 
     @keyframes pulseAnim {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.5; }
+      50% { opacity: 0.52; }
     }
   </style>
 </head>
@@ -458,8 +504,9 @@
           <div class="hp-text" id="hudHpText">120 / 120 HP</div>
         </div>
         <div class="stat-badges">
-          <span class="badge" title="Abyssal Carapace Damage Reduction">🛡️ <span id="hudDR">0%</span> DR</span>
-          <span class="badge badge-ls" title="Total Lifesteal (Blood Siphon + Spit Leech)">🩸 <span id="hudLS">0%</span> LS</span>
+          <span class="badge" title="Abyssal Aegis Damage Reduction">🛡️ <span id="hudDR">0%</span> DR</span>
+          <span class="badge badge-ls" title="Total Lifesteal (Blood Pact)">🩸 <span id="hudLS">0%</span> LS</span>
+          <span id="hudInvBadge" class="badge badge-inv hidden">✨ INVINCIBLE</span>
           <span id="hudVacBadge" class="badge badge-vac hidden">🌀 VACUUM</span>
         </div>
       </div>
@@ -473,12 +520,13 @@
       </div>
 
       <div class="hud-controls">
-        <button id="btnSpeed" class="btn-secondary" style="color:#fcd34d;" title="Cycle Speed (Hotkeys 1 / 2 / 4)">⚡ 1x</button>
-        <button id="btnVoice" class="btn-secondary" title="Toggle Speaki Voice Lines">🗣️ Voice</button>
-        <button id="btnSfx" class="btn-secondary" title="Toggle Synthesized SFX">🔊 SFX</button>
-        <button id="btnDmgText" class="btn-secondary" title="Toggle Floating Damage Numbers">🔢 Dmg</button>
-        <button id="btnAssetsHud" class="btn-secondary" title="Sprite Assets & Local Previewer">🖼️ Sprites</button>
-        <button id="btnPause" class="btn-secondary" title="Pause (P / Esc)">⏸️</button>
+        <button id="btnInvincibleHud" class="btn-secondary" title="Toggle Invincible / God Mode (G)">🛡️ Invincible: OFF</button>
+        <button id="btnSpeed" class="btn-secondary" style="color:#fcd34d;" title="Cycle Speed 1x / 2x / 4x (1/2/4 or F/T)">1x</button>
+        <button id="btnVoice" class="btn-secondary" title="Toggle Speaki Voice (V)">🗣️ Voice</button>
+        <button id="btnSfx" class="btn-secondary" title="Toggle Synth SFX (M)">🔊 SFX</button>
+        <button id="btnDmgNums" class="btn-secondary" title="Toggle Damage Numbers">🔢 Dmg</button>
+        <button id="btnSpritesHud" class="btn-secondary" title="Sprite Assets & Local Preview">🖼️ Sprites</button>
+        <button id="btnPause" class="btn-secondary" title="Pause (Space / P)">⏸️</button>
       </div>
     </div>
 
@@ -488,7 +536,7 @@
     </div>
   </div>
 
-  <!-- BOTTOM 8-ABILITY DOCK -->
+  <!-- BOTTOM 8-ABILITY BAR -->
   <div id="abilityBar" class="hidden"></div>
 
   <!-- TITLE SCREEN -->
@@ -500,7 +548,7 @@
         <div class="title-sub font-gothic">Dark Demon Lord</div>
       </div>
 
-      <canvas id="previewCanvas" width="112" height="112" style="border-radius:50%;background:rgba(40,22,68,0.55);border:2px solid rgba(192,132,252,0.55);box-shadow:0 0 26px rgba(168,85,247,0.38);"></canvas>
+      <canvas id="previewCanvas" width="112" height="112" style="border-radius:50%;background:rgba(40,22,68,0.55);border:2px solid rgba(192,132,252,0.55);box-shadow:0 0 26px rgba(168,85,247,0.4);"></canvas>
 
       <div class="records-grid">
         <div>
@@ -512,18 +560,22 @@
           <div id="bestLevelStart" class="rec-val" style="color:#d8b4fe;">1</div>
         </div>
         <div>
-          <div class="rec-label">Best Kills</div>
+          <div class="rec-label">Most Kills</div>
           <div id="bestKillsStart" class="rec-val" style="color:#fda4af;">0</div>
         </div>
+        <div>
+          <div class="rec-label">Total Runs</div>
+          <div id="totalRunsStart" class="rec-val" style="color:#67e8f9;">0</div>
+        </div>
       </div>
-
-      <div style="display:flex;gap:10px;width:100%;">
-        <button id="btnStart" class="btn-primary font-gothic" style="flex:1;">Start Run</button>
-        <button id="btnAssetsStart" class="btn-secondary" style="padding:12px 14px;">🖼️ Sprites</button>
+      <div style="display:flex;gap:10px;width:100%;flex-wrap:wrap;">
+        <button id="btnStart" class="btn-primary font-gothic" style="flex:1;min-width:180px;">Begin Ascension</button>
+        <button id="btnInvincibleStart" class="btn-secondary" style="padding:12px 14px;" title="Toggle Invincible / God Mode (G)">🛡️ Invincible: OFF</button>
+        <button id="btnSpritesStart" class="btn-secondary" style="padding:12px 14px;">🖼️ Sprites</button>
       </div>
 
       <div style="font-size:12px;color:var(--text-muted);line-height:1.55;">
-        <b>WASD / Arrows</b> to crawl · <b>Touch</b> anywhere on mobile · <b>1 / 2 / 4</b> for 1x/2x/4x speed · <b>P / Esc</b> to pause
+        <b>WASD / Arrows</b> or <b>Touch</b> to crawl · <b>1/2/3</b> pick upgrades · <b>G</b> Invincible · <b>1/2/4 or F</b> speed · <b>V</b> Voice · <b>M</b> SFX · <b>Space/P</b> Pause
       </div>
     </div>
   </div>
@@ -531,13 +583,10 @@
   <!-- LEVEL UP MODAL -->
   <div id="levelUpScreen" class="modal-backdrop hidden">
     <div class="gothic-panel modal-box upgrade-modal">
-      <div style="display:flex;align-items:center;gap:12px;justify-content:center;">
-        <canvas id="lvlUpAvatar" width="66" height="66" style="border-radius:50%;background:rgba(40,22,68,0.65);border:2px solid rgba(251,191,36,0.65);"></canvas>
-        <div style="text-align:left;">
-          <div style="font-size:11px;font-weight:800;letter-spacing:0.2em;text-transform:uppercase;color:#fcd34d;">Level <span id="lvlUpNum">2</span> Reached</div>
-          <h2 class="font-gothic" style="margin:2px 0;font-size:24px;color:#fff;">Choose a Dark Boon</h2>
-          <div style="font-size:12px;color:var(--text-muted);">Click a card or press <b>1</b>, <b>2</b>, or <b>3</b> — Infinite Scaling!</div>
-        </div>
+      <div>
+        <div style="font-size:11px;font-weight:800;letter-spacing:0.2em;text-transform:uppercase;color:#fcd34d;">Level <span id="lvlUpNum">2</span> Reached</div>
+        <h2 class="font-gothic" style="margin:4px 0 2px;font-size:26px;color:#fff;">Choose a Dark Boon</h2>
+        <div style="font-size:12px;color:var(--text-muted);">Click a card or press <b>1</b>, <b>2</b>, or <b>3</b> — Infinite scaling!</div>
       </div>
       <div id="upgradeCards" class="cards-grid"></div>
     </div>
@@ -549,19 +598,20 @@
       <h2 class="font-gothic" style="margin:0;font-size:26px;">PAUSED</h2>
       <div style="width:100%;display:flex;flex-direction:column;gap:8px;">
         <button id="btnResume" class="btn-primary">Resume</button>
-        <button id="btnAssetsPause" class="btn-secondary" style="padding:10px;">🖼️ Sprite Assets & Previewer</button>
+        <button id="btnInvinciblePause" class="btn-secondary" style="padding:10px;" title="Toggle Invincible / God Mode (G)">🛡️ Invincible: OFF</button>
+        <button id="btnSpritesPause" class="btn-secondary" style="padding:10px;">🖼️ Sprites & Local Preview</button>
         <button id="btnRestartPause" class="btn-secondary" style="padding:10px;color:#fda4af;">Restart Run</button>
       </div>
     </div>
   </div>
 
-  <!-- LOCAL SPRITE PREVIEWER & ASSETS STATUS MODAL -->
+  <!-- SPRITES STATUS & LOCAL PREVIEW MODAL -->
   <div id="assetsModal" class="modal-backdrop hidden" style="z-index:55;">
-    <div class="gothic-panel modal-box" style="max-width:580px;">
+    <div class="gothic-panel modal-box" style="max-width:560px;">
       <div>
-        <h2 class="font-gothic" style="margin:0;font-size:22px;">Sprite Assets & Local Previewer</h2>
+        <h2 class="font-gothic" style="margin:0;font-size:22px;">Sprite Assets & Live Tester</h2>
         <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">
-          Auto-loads from root (<code>./</code>) → <code>assets/</code> → Procedural Canvas. Load local PNGs below to test live.
+          Auto-loads from root (<code>./</code>) first, then <code>./assets/</code>, with procedural fallback. Upload any local PNG to preview live.
         </div>
       </div>
       <div id="assetsList" class="assets-list"></div>
@@ -571,145 +621,140 @@
 
   <!-- GAME OVER MODAL -->
   <div id="gameOverScreen" class="modal-backdrop hidden">
-    <div class="gothic-panel modal-box" style="max-width:480px;">
+    <div class="gothic-panel modal-box" style="max-width:520px;">
       <div>
         <div style="font-size:11px;font-weight:800;letter-spacing:0.22em;text-transform:uppercase;color:#f87171;">Your Mortal Vessel Shattered</div>
-        <h2 class="font-gothic" style="margin:4px 0 0;font-size:32px;">GAME OVER</h2>
+        <h2 class="font-gothic" style="margin:4px 0 0;font-size:32px;">RUN ENDED</h2>
+      </div>
+      <div class="records-grid">
+        <div><div class="rec-label">Survived</div><div id="goTime" class="rec-val" style="color:#fcd34d;">00:00</div></div>
+        <div><div class="rec-label">Level</div><div id="goLevel" class="rec-val" style="color:#d8b4fe;">1</div></div>
+        <div><div class="rec-label">Kills</div><div id="goKills" class="rec-val" style="color:#fda4af;">0</div></div>
+        <div><div class="rec-label">Threat</div><div id="goThreat" class="rec-val" style="color:#67e8f9;">1</div></div>
       </div>
       <div class="records-grid" style="grid-template-columns:repeat(2,1fr);">
-        <div><div class="rec-label">Survival Time</div><div id="goTime" class="rec-val" style="color:#fcd34d;">00:00</div></div>
-        <div><div class="rec-label">Level Reached</div><div id="goLevel" class="rec-val" style="color:#d8b4fe;">1</div></div>
-        <div><div class="rec-label">Total Kills</div><div id="goKills" class="rec-val" style="color:#fda4af;">0</div></div>
-        <div><div class="rec-label">Best Record</div><div id="goBest" class="rec-val" style="color:#67e8f9;">00:00</div></div>
+        <div><div class="rec-label">Total Damage Dealt</div><div id="goTotalDmg" class="rec-val" style="color:#e879f9;">0</div></div>
+        <div><div class="rec-label">Total HP Healed</div><div id="goTotalHeal" class="rec-val" style="color:#4ade80;">0</div></div>
       </div>
+      <div id="goAbilities" class="go-abilities"></div>
       <div id="goNewRecord" class="hidden" style="padding:6px 12px;border-radius:8px;background:rgba(245,158,11,0.18);border:1px solid rgba(245,158,11,0.5);color:#fcd34d;font-size:12px;font-weight:800;">
         🏆 NEW PERSONAL RECORD!
       </div>
-      <div style="width:100%;">
-        <div class="rec-label" style="margin-bottom:6px;">Final Demon Lord Build</div>
-        <div id="goBuildSummary" class="build-summary"></div>
-      </div>
-      <button id="btnRestartGO" class="btn-primary font-gothic" style="width:100%;">Play Again</button>
+      <button id="btnRestartGO" class="btn-primary font-gothic" style="width:100%;">Rise Again</button>
     </div>
   </div>
 
   <script>
     /*************************************************************************
-     * 1. DUAL-FILENAME AUTO-FALLBACK VOICE ENGINE (14 SPEAKI VOICE LINES)
-     * Tries ./<renamed>, ./assets/<renamed>, ./<original>, ./assets/<original>
-     * Silently skips missing files so the game never crashes without audio.
+     * 1. SMART SPEAKI VOICE MANAGER (14 MP3s with Dual-Filename Fallback)
+     * Priority: Game Over (5) > Boss (4) > Level-Up/Upgrade (3) > Low HP (2) > Hurt (1) > Knockback/Start (0)
      *************************************************************************/
-    const VOICE_EVENTS = {
-      start:     { priority: 2, cd: 5.5, pool: [['voice-start.mp3', 'speaki.mp3']] },
-      upgrade:   { priority: 3, cd: 0.6, pool: [['voice-upgrade.mp3', 'chuayo.mp3']] },
-      levelup:   { priority: 4, cd: 0.8, pool: [
+    const VOICE_MANIFEST = {
+      start:     [['voice-start.mp3', 'speaki.mp3']],
+      upgrade:   [['voice-upgrade.mp3', 'chuayo.mp3']],
+      levelup:   [
         ['voice-levelup-1.mp3', 'squash.mp3'],
         ['voice-levelup-2.mp3', 'murugorureziru.mp3'],
         ['voice-levelup-3.mp3', 'sunbakochi.mp3']
-      ]},
-      hurt:      { priority: 1, cd: 1.1, pool: [
+      ],
+      hurt:      [
         ['voice-hurt-1.mp3', 'a.mp3'],
         ['voice-hurt-2.mp3', 'aau.mp3'],
         ['voice-hurt-3.mp3', 'uaa.mp3']
-      ]},
-      knockback: { priority: 2, cd: 3.8, pool: [['voice-knockback.mp3', 'bazeyo.mp3']] },
-      lowhp:     { priority: 3, cd: 6.5, pool: [
+      ],
+      knockback: [['voice-knockback.mp3', 'bazeyo.mp3']],
+      lowhp:     [
         ['voice-lowhp-1.mp3', 'deruzibazeyoonly.mp3'],
         ['voice-lowhp-2.mp3', 'deruzibazeyo.mp3']
-      ]},
-      boss:      { priority: 5, cd: 4.0, pool: [
+      ],
+      boss:      [
         ['voice-boss-1.mp3', 'morijabadangizibazeyo.mp3'],
         ['voice-boss-2.mp3', 'notviolence.mp3']
-      ]},
-      gameover:  { priority: 6, cd: 1.0, pool: [['voice-gameover.mp3', 'fullbazeyo.mp3']] }
+      ],
+      gameover:  [['voice-gameover.mp3', 'fullbazeyo.mp3']]
     };
 
-    const VoiceMgr = {
-      muted: false,
-      volume: 0.82,
-      resolved: {},     // key -> array of working URLs
-      lastPlayTs: {},   // key -> ms
-      activeAudio: null,
-      activePriority: 0,
+    const VOICE_PRIORITY = {
+      gameover: 5, boss: 4, levelup: 3, upgrade: 3, lowhp: 2, hurt: 1, knockback: 0, start: 0
+    };
+    const VOICE_COOLDOWN_MS = {
+      gameover: 0, boss: 2500, levelup: 900, upgrade: 600, lowhp: 5500, hurt: 1200, knockback: 2800, start: 2000
+    };
+
+    const VoiceSys = {
+      enabled: true,
+      volume: 0.78,
+      resolved: {},      // category -> array of resolved URL strings
+      lastPlayed: {},    // category -> timestamp
+      currentAudio: null,
+      currentPriority: -1,
 
       init() {
-        Object.keys(VOICE_EVENTS).forEach((evtKey) => {
-          this.resolved[evtKey] = [];
-          VOICE_EVENTS[evtKey].pool.forEach((pair) => {
+        for (const [cat, pairs] of Object.entries(VOICE_MANIFEST)) {
+          this.resolved[cat] = [];
+          pairs.forEach(([renamed, orig], idx) => {
             const candidates = [
-              `./${pair[0]}`,
-              `./assets/${pair[0]}`,
-              `./${pair[1]}`,
-              `./assets/${pair[1]}`
+              `./${renamed}`,
+              `./${orig}`,
+              `./assets/${renamed}`,
+              `./assets/${orig}`
             ];
-            this.probeCandidates(evtKey, candidates, 0);
+            this.probeCandidate(cat, idx, candidates, 0);
           });
-        });
+        }
       },
 
-      probeCandidates(evtKey, candidates, idx) {
-        if (idx >= candidates.length) return;
-        const url = candidates[idx];
-        const a = new Audio();
-        a.preload = 'metadata';
-        a.oncanplaythrough = () => {
-          a.oncanplaythrough = null;
-          a.onerror = null;
-          if (!this.resolved[evtKey].includes(url)) {
-            this.resolved[evtKey].push(url);
-          }
+      probeCandidate(cat, idx, list, step) {
+        if (step >= list.length) return;
+        const audio = new Audio();
+        audio.preload = 'metadata';
+        audio.onloadedmetadata = () => {
+          this.resolved[cat][idx] = list[step];
         };
-        a.onerror = () => {
-          a.oncanplaythrough = null;
-          a.onerror = null;
-          this.probeCandidates(evtKey, candidates, idx + 1);
+        audio.onerror = () => {
+          this.probeCandidate(cat, idx, list, step + 1);
         };
-        a.src = url;
+        audio.src = list[step];
       },
 
-      play(evtKey) {
-        if (this.muted) return;
-        const cfg = VOICE_EVENTS[evtKey];
-        const urls = this.resolved[evtKey];
-        if (!cfg || !urls || urls.length === 0) return;
+      play(cat) {
+        if (!this.enabled) return;
+        const pool = (this.resolved[cat] || []).filter(Boolean);
+        if (pool.length === 0) return;
 
         const now = performance.now();
-        if (now - (this.lastPlayTs[evtKey] || 0) < cfg.cd * 1000) return;
+        const cd = VOICE_COOLDOWN_MS[cat] || 1000;
+        if (now - (this.lastPlayed[cat] || 0) < cd) return;
 
-        // Priority-based anti-overlap
-        if (this.activeAudio && !this.activeAudio.paused && !this.activeAudio.ended) {
-          if (cfg.priority < this.activePriority) return;
-          try { this.activeAudio.pause(); this.activeAudio.currentTime = 0; } catch (e) {}
+        const prio = VOICE_PRIORITY[cat] ?? 0;
+        const isPlaying = this.currentAudio && !this.currentAudio.paused && !this.currentAudio.ended;
+        if (isPlaying && prio < this.currentPriority) return;
+
+        if (isPlaying) {
+          try { this.currentAudio.pause(); this.currentAudio.currentTime = 0; } catch (e) {}
         }
 
-        const url = urls[Math.floor(Math.random() * urls.length)];
+        const url = pool[Math.floor(Math.random() * pool.length)];
         try {
-          const clip = new Audio(url);
-          clip.volume = this.volume;
-          this.activeAudio = clip;
-          this.activePriority = cfg.priority;
-          this.lastPlayTs[evtKey] = now;
-          clip.onended = () => {
-            if (this.activeAudio === clip) {
-              this.activeAudio = null;
-              this.activePriority = 0;
-            }
-          };
-          clip.play().catch(() => {});
+          const a = new Audio(url);
+          a.volume = this.volume;
+          a.onended = () => { this.currentPriority = -1; };
+          a.onerror = () => { this.currentPriority = -1; };
+          this.currentAudio = a;
+          this.currentPriority = prio;
+          this.lastPlayed[cat] = now;
+          a.play().catch(() => { this.currentPriority = -1; });
         } catch (e) {}
       }
     };
 
     /*************************************************************************
-     * 2. WEB AUDIO SYNTHESIZED SFX ENGINE (Independent SFX Mute)
+     * 2. WEB AUDIO SYNTH SFX (Separate from Voice Mute)
      *************************************************************************/
     const SfxSys = {
       ctx: null,
-      muted: false,
-      lastHitTs: 0,
-      lastXpTs: 0,
-      lastOrbitTs: 0,
-
+      enabled: true,
+      lastTs: {},
       init() {
         if (!this.ctx) {
           const AC = window.AudioContext || window.webkitAudioContext;
@@ -719,9 +764,14 @@
           this.ctx.resume().catch(() => {});
         }
       },
-
-      tone(f1, f2, dur, type = 'sine', vol = 0.055) {
-        if (this.muted || !this.ctx) return;
+      canPlay(key, minMs) {
+        const now = performance.now();
+        if (now - (this.lastTs[key] || 0) < minMs) return false;
+        this.lastTs[key] = now;
+        return true;
+      },
+      tone(f1, f2, dur, type = 'sine', vol = 0.05) {
+        if (!this.enabled || !this.ctx) return;
         const now = this.ctx.currentTime;
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
@@ -735,35 +785,24 @@
         osc.start(now);
         osc.stop(now + dur);
       },
-
-      hit() {
-        const now = performance.now();
-        if (now - this.lastHitTs < 42) return;
-        this.lastHitTs = now;
-        this.tone(250, 115, 0.05, 'triangle', 0.028);
+      aura()    { if (this.canPlay('aura', 120))  this.tone(145, 50, 0.22, 'sawtooth', 0.036); },
+      spit()    { if (this.canPlay('spit', 80))   this.tone(520, 210, 0.08, 'triangle', 0.032); },
+      orbit()   { if (this.canPlay('orbit', 65))  this.tone(880, 1240, 0.06, 'sine', 0.028); },
+      spike()   { if (this.canPlay('spike', 110)) this.tone(130, 38, 0.18, 'square', 0.042); },
+      poison()  { if (this.canPlay('pois', 160))  this.tone(220, 92, 0.24, 'sine', 0.04); },
+      vacuum()  { if (this.canPlay('vac', 300))   this.tone(180, 780, 0.38, 'sine', 0.055); },
+      xp()      { if (this.canPlay('xp', 40))     this.tone(680 + Math.random() * 140, 1180, 0.06, 'sine', 0.026); },
+      hit()     { if (this.canPlay('hit', 42))    this.tone(240, 110, 0.045, 'triangle', 0.024); },
+      hurt()    { if (this.canPlay('hurt', 140))  this.tone(165, 52, 0.16, 'sawtooth', 0.065); },
+      boss()    {
+        if (!this.canPlay('boss', 500)) return;
+        this.tone(95, 55, 0.55, 'sawtooth', 0.07);
+        setTimeout(() => this.tone(110, 62, 0.5, 'sawtooth', 0.06), 140);
       },
-      orbitHit() {
-        const now = performance.now();
-        if (now - this.lastOrbitTs < 55) return;
-        this.lastOrbitTs = now;
-        this.tone(540, 820, 0.055, 'sine', 0.03);
-      },
-      xp() {
-        const now = performance.now();
-        if (now - this.lastXpTs < 45) return;
-        this.lastXpTs = now;
-        this.tone(680 + Math.random() * 140, 1180, 0.07, 'sine', 0.03);
-      },
-      aura() { this.tone(150, 52, 0.22, 'sawtooth', 0.035); },
-      spit() { this.tone(480, 195, 0.08, 'triangle', 0.032); },
-      spike() { this.tone(125, 36, 0.19, 'square', 0.044); },
-      poison() { this.tone(215, 86, 0.26, 'sine', 0.04); },
-      vacuum() { this.tone(180, 760, 0.4, 'sine', 0.058); },
-      hurt() { this.tone(165, 48, 0.18, 'sawtooth', 0.075); },
       levelUp() {
-        if (this.muted || !this.ctx) return;
+        if (!this.enabled || !this.ctx) return;
         [440, 554.37, 659.25, 880].forEach((n, i) => {
-          setTimeout(() => this.tone(n, n * 1.02, 0.2, 'triangle', 0.06), i * 58);
+          setTimeout(() => this.tone(n, n * 1.02, 0.2, 'triangle', 0.055), i * 55);
         });
       }
     };
@@ -774,10 +813,10 @@
     const ASSET_DEFS = [
       { key: 'speakiHappy',   label: 'Speaki Idle / Crawl 1', file: 'speaki-happy.png',   flipDefault: false },
       { key: 'speakiCrawl',   label: 'Speaki Crawl 2',        file: 'speaki-crawl.png',   flipDefault: false },
-      { key: 'speakiDemon',   label: 'Speaki Demon Lord',     file: 'speaki-demon.png',   flipDefault: true  }, // Faces LEFT in source
+      { key: 'speakiDemon',   label: 'Speaki Demon Lord',     file: 'speaki-demon.png',   flipDefault: true  }, // Faces LEFT natively
       { key: 'speakiCrying',  label: 'Speaki Hurt / Low HP',  file: 'speaki-crying.png',  flipDefault: false },
       { key: 'speakiLevelUp', label: 'Speaki Level Up',       file: 'speaki-levelup.png', flipDefault: false },
-      { key: 'enemySlime',    label: 'Dark Void Slime',       file: 'enemy-slime.png',    flipDefault: false },
+      { key: 'enemySlime',    label: 'Void Slime',            file: 'enemy-slime.png',    flipDefault: false },
       { key: 'enemyImp',      label: 'Winged Demon Imp',      file: 'enemy-imp.png',      flipDefault: false },
       { key: 'enemySkeleton', label: 'Hooded Skeleton',       file: 'enemy-skeleton.png', flipDefault: false },
       { key: 'enemyBoss',     label: 'Abyssal Demon Boss',    file: 'enemy-boss.png',     flipDefault: false }
@@ -790,7 +829,7 @@
         let triedSub = false;
         entry.img.onload = () => {
           entry.loaded = true;
-          entry.source = triedSub ? 'assets/' : 'root (./)';
+          entry.source = triedSub ? './assets/' : './ (root)';
           renderAssetsModalList();
         };
         entry.img.onerror = () => {
@@ -821,10 +860,10 @@
           <div class="asset-meta">
             <span class="asset-path">${def.label} <span style="color:#a78bfa;font-weight:500;">(${def.file})</span></span>
             <span class="${a.loaded ? 'asset-status-ok' : 'asset-status-fb'}">
-              ${a.loaded ? `✅ Loaded (${a.source})` : '⚠️ Procedural Fallback Active'}
+              ${a.loaded ? `✅ Loaded (${a.source})` : '⚠️ Using Procedural Fallback'}
             </span>
           </div>
-          <label class="btn-secondary">
+          <label class="btn-secondary" style="white-space:nowrap;">
             Preview PNG
             <input type="file" accept="image/png,image/webp,image/gif,image/jpeg" style="display:none;" />
           </label>
@@ -850,7 +889,7 @@
     }
 
     /*************************************************************************
-     * 4. LOCALSTORAGE RECORDS
+     * 4. LOCALSTORAGE PERSISTENCE
      *************************************************************************/
     const RECORDS_KEY = 'speaki_dark_demon_lord_v3';
     function getRecords() {
@@ -858,21 +897,19 @@
         const raw = localStorage.getItem(RECORDS_KEY);
         if (raw) return JSON.parse(raw);
       } catch (e) {}
-      return { bestTime: 0, bestLevel: 1, bestKills: 0 };
+      return { bestTime: 0, bestLevel: 1, bestKills: 0, totalRuns: 0 };
     }
     function setRecords(r) {
       try { localStorage.setItem(RECORDS_KEY, JSON.stringify(r)); } catch (e) {}
     }
 
     /*************************************************************************
-     * 5. CANVAS, INPUT & SPEED CONTROLS (1x / 2x / 4x)
+     * 5. CANVAS & INPUT SETUP
      *************************************************************************/
     const canvas = document.getElementById('gameCanvas');
     const ctx = canvas.getContext('2d');
     const previewCanvas = document.getElementById('previewCanvas');
     const pCtx = previewCanvas.getContext('2d');
-    const lvlUpCanvas = document.getElementById('lvlUpAvatar');
-    const lCtx = lvlUpCanvas.getContext('2d');
 
     let viewW = window.innerWidth;
     let viewH = window.innerHeight;
@@ -889,15 +926,6 @@
     window.addEventListener('resize', resize);
     resize();
 
-    const SPEED_STEPS = [1, 2, 4];
-    let speedIdx = 0;
-    let showDamageText = true;
-
-    function setSpeedIndex(idx) {
-      speedIdx = idx % SPEED_STEPS.length;
-      document.getElementById('btnSpeed').textContent = `⚡ ${SPEED_STEPS[speedIdx]}x`;
-    }
-
     const keys = {};
     window.addEventListener('keydown', (e) => {
       keys[e.code] = true;
@@ -905,22 +933,30 @@
         if (e.key === '1') chooseUpgrade(0);
         if (e.key === '2') chooseUpgrade(1);
         if (e.key === '3') chooseUpgrade(2);
-      } else if (state.mode === 'PLAYING') {
-        if (e.key === '1') setSpeedIndex(0);
-        else if (e.key === '2') setSpeedIndex(1);
-        else if (e.key === '4') setSpeedIndex(2);
-        else if (e.code === 'KeyP' || e.code === 'Escape') {
-          e.preventDefault();
-          togglePause();
-        }
-      } else if (state.mode === 'PAUSED' && (e.code === 'KeyP' || e.code === 'Escape')) {
+        return;
+      }
+      if (e.code === 'KeyG') {
+        toggleInvincible();
+      } else if (e.code === 'KeyF' || e.code === 'KeyT') {
+        cycleSpeed();
+      } else if (state.mode === 'PLAYING' && e.key === '1') {
+        setSpeedIndex(0);
+      } else if (state.mode === 'PLAYING' && e.key === '2') {
+        setSpeedIndex(1);
+      } else if (state.mode === 'PLAYING' && e.key === '4') {
+        setSpeedIndex(2);
+      } else if (e.code === 'KeyV') {
+        toggleVoice();
+      } else if (e.code === 'KeyM') {
+        toggleSfx();
+      } else if ((state.mode === 'PLAYING' || state.mode === 'PAUSED') && (e.code === 'Space' || e.code === 'KeyP' || e.code === 'Escape')) {
         e.preventDefault();
         togglePause();
       }
     });
     window.addEventListener('keyup', (e) => { keys[e.code] = false; });
 
-    // Mobile Floating Virtual Touch Joystick
+    // Floating virtual joystick for touch
     const stick = { active: false, id: null, sx: 0, sy: 0, dx: 0, dy: 0, maxR: 54 };
     canvas.addEventListener('touchstart', (e) => {
       SfxSys.init();
@@ -934,16 +970,13 @@
       if (!stick.active) return;
       for (const t of e.changedTouches) {
         if (t.identifier === stick.id) {
-          const vx = t.clientX - stick.sx;
-          const vy = t.clientY - stick.sy;
+          const vx = t.clientX - stick.sx, vy = t.clientY - stick.sy;
           const d = Math.hypot(vx, vy);
           if (d > 4) {
             const c = Math.min(d, stick.maxR) / stick.maxR;
             stick.dx = (vx / d) * c;
             stick.dy = (vy / d) * c;
-          } else {
-            stick.dx = 0; stick.dy = 0;
-          }
+          } else { stick.dx = 0; stick.dy = 0; }
         }
       }
     }, { passive: true });
@@ -956,9 +989,14 @@
     canvas.addEventListener('touchcancel', endTouch, { passive: true });
 
     /*************************************************************************
-     * 6. GAME STATE & 8 INFINITELY SCALING ABILITIES
+     * 6. GAME STATE & ALL 8 INFINITELY SCALING ABILITIES
      *************************************************************************/
-    let nextEnemyId = 1;
+    const SPEED_STEPS = [1, 2, 4];
+    const FIXED_DT = 1 / 60;
+    let speedIdx = 0;
+    let showDmgNums = true;
+    let invincibleMode = false;
+    let nextEnemyUid = 1;
     let state = {};
 
     function createState() {
@@ -968,38 +1006,41 @@
         time: 0,
         kills: 0,
         threat: 1,
+        totalDamage: 0,
+        totalHealed: 0,
         nextBossTime: 60,
         spawnTimer: 0,
         vacuumActiveTimer: 0,
         screenShake: 0,
+        orbitAngle: 0,
+        orbitTrails: [],
         cam: { x: 0, y: 0 },
         choices: [],
-        orbitAngle: 0,
         player: {
           x: 0, y: 0, vx: 0, vy: 0,
-          facing: 1,
+          facing: 1, // 1 = right, -1 = left
           radius: 21,
           hp: 120, maxHp: 120,
-          baseSpeed: 215,
+          speed: 220,
           xp: 0, xpToNext: 10, level: 1,
           crawlDist: 0, dustTimer: 0,
           hurtTimer: 0, invulnTimer: 0,
           demonTimer: 0, levelUpExprTimer: 0,
-          barrierFlash: 0, lowHpWarned: false
+          barrierFlash: 0
         },
+        // Start with Dark Demon Aura Lv 1
         ab: {
           aura:      { lvl: 1, timer: 0 },
-          poison:    { lvl: 0, timer: 0 },
-          spits:     { lvl: 1, timer: 0 },
+          spits:     { lvl: 0, timer: 0 },
           orbit:     { lvl: 0 },
           spikes:    { lvl: 0, timer: 0 },
+          poison:    { lvl: 0, timer: 0 },
           vacuum:    { lvl: 0, timer: 0 },
           armor:     { lvl: 0 },
           lifesteal: { lvl: 0 }
         },
         enemies: [],
         projectiles: [],
-        orbitTrails: [],
         spikes: [],
         waves: [],
         gems: [],
@@ -1020,7 +1061,7 @@
           vx: (Math.random() - 0.5) * 16,
           vy: -14 - Math.random() * 22,
           alpha: 0.22 + Math.random() * 0.45,
-          color: Math.random() < 0.62 ? '#a855f7' : '#ef4444'
+          color: Math.random() < 0.65 ? '#a855f7' : '#ef4444'
         });
       }
     }
@@ -1028,166 +1069,166 @@
     state = createState();
     seedEmbers();
 
-    // --- Infinite Scaling Stat Formulas for All 8 Abilities ---
+    // --- 8 Infinite Ability Stat Formulas ---
     function getAuraStats(lvl = state.ab.aura.lvl) {
       if (lvl <= 0) return { pps: 0, cd: 99, radius: 0, damage: 0 };
-      const pps = 0.65 + (lvl - 1) * 0.14;
+      const pps = 0.65 + (lvl - 1) * 0.16;
       return {
         pps,
         cd: 1 / pps,
-        radius: Math.round(108 + lvl * 18),
-        damage: Math.round(18 + lvl * 11 + Math.pow(lvl, 1.22) * 3)
-      };
-    }
-
-    function getPoisonStats(lvl = state.ab.poison.lvl) {
-      if (lvl <= 0) return { pps: 0, cd: 99, radius: 0, pctMaxHp: 0, slowPct: 0, dur: 0 };
-      const pps = 0.34 + (lvl - 1) * 0.08;
-      return {
-        pps,
-        cd: 1 / pps,
-        radius: Math.round(150 + lvl * 22),
-        pctMaxHp: 3 + (lvl - 1) * 0.85, // Fixed % of enemy MAX HP per stack every second
-        slowPct: Math.min(78, 30 + lvl * 5),
-        dur: 5.0 + lvl * 0.6
+        radius: 108 + (lvl - 1) * 18,
+        damage: Math.round(20 + (lvl - 1) * 12 + Math.pow(lvl, 1.22) * 3)
       };
     }
 
     function getSpitStats(lvl = state.ab.spits.lvl) {
-      if (lvl <= 0) return { count: 0, sps: 0, cd: 99, range: 0, damage: 0, leechPct: 0, speed: 360 };
-      const sps = 0.72 + (lvl - 1) * 0.15;
+      if (lvl <= 0) return { count: 0, pps: 0, cd: 99, range: 0, damage: 0, speed: 380, lifestealPct: 0 };
+      const pps = 0.72 + (lvl - 1) * 0.15;
       return {
-        count: lvl, // +1 projectile every level
-        sps,
-        cd: 1 / sps,
-        range: Math.round(380 + lvl * 42),
-        damage: Math.round(18 + lvl * 9 + Math.pow(lvl, 1.18) * 2.5),
-        leechPct: 6 + (lvl - 1) * 2.5,
-        speed: Math.min(720, 360 + lvl * 18)
+        count: lvl, // +1 projectile per level
+        pps,
+        cd: 1 / pps,
+        range: 420 + (lvl - 1) * 55,
+        damage: Math.round(22 + (lvl - 1) * 11 + Math.pow(lvl, 1.2) * 2.5),
+        speed: Math.min(720, 380 + (lvl - 1) * 22),
+        lifestealPct: 5 + (lvl - 1) * 2.5 // Passive lifesteal starting at 5%
       };
     }
 
     function getOrbitStats(lvl = state.ab.orbit.lvl) {
-      if (lvl <= 0) return { count: 0, rotSpeed: 0, radius: 0, damage: 0, overdrive: false };
-      const count = Math.min(10, lvl); // Hard cap at 10 orbs
-      const overLvls = Math.max(0, lvl - 10);
-      const rotSpeed = 2.1 + Math.min(9, lvl - 1) * 0.16 + overLvls * 0.58; // Massive speed boost after 10 orbs
-      return {
-        count,
-        rotSpeed,
-        radius: Math.round(86 + Math.min(10, lvl) * 7 + overLvls * 5),
-        damage: Math.round(16 + lvl * 10 + Math.pow(lvl, 1.2) * 3),
-        overdrive: lvl >= 10
-      };
+      if (lvl <= 0) return { orbs: 0, spinSpeed: 0, radius: 0, damage: 0 };
+      // Lv 1 = 2 orbs, +1 per level up to strict MAX 10 at Lv 9
+      const orbs = Math.min(10, lvl + 1);
+      const baseSpin = 2.6;
+      const extraLvls = Math.max(0, lvl - 9); // Lv 10+ converts into +22% spin speed per level
+      const spinSpeed = baseSpin * Math.pow(1.22, extraLvls);
+      const radius = 84 + Math.min(lvl, 9) * 5 + extraLvls * 2.5;
+      const damage = Math.round(18 + (lvl - 1) * 10 + Math.pow(lvl, 1.2) * 2.5);
+      return { orbs, spinSpeed, radius, damage };
     }
 
     function getSpikeStats(lvl = state.ab.spikes.lvl) {
-      if (lvl <= 0) return { count: 0, cps: 0, cd: 99, targetRange: 0, aoeRadius: 0, damage: 0 };
-      const cps = 0.35 + (lvl - 1) * 0.09;
+      if (lvl <= 0) return { pps: 0, cd: 99, count: 0, radius: 0, damage: 0 };
+      const pps = 0.34 + (lvl - 1) * 0.09;
       return {
+        pps,
+        cd: 1 / pps,
         count: 2 + Math.floor(lvl * 0.75),
-        cps,
-        cd: 1 / cps,
-        targetRange: Math.round(290 + lvl * 35),
-        aoeRadius: Math.round(52 + lvl * 7),
-        damage: Math.round(42 + lvl * 22 + Math.pow(lvl, 1.26) * 5)
+        radius: 52 + (lvl - 1) * 9,
+        damage: Math.round(44 + (lvl - 1) * 24 + Math.pow(lvl, 1.28) * 5)
+      };
+    }
+
+    function getPoisonStats(lvl = state.ab.poison.lvl) {
+      if (lvl <= 0) return { pps: 0, cd: 99, radius: 0, slowPct: 0, maxHpPct: 0, dur: 6.0 };
+      const pps = 0.32 + (lvl - 1) * 0.09;
+      return {
+        pps,
+        cd: 1 / pps,
+        radius: 148 + (lvl - 1) * 24,
+        slowPct: Math.min(0.80, 0.30 + (lvl - 1) * 0.055),
+        maxHpPct: 3 + (lvl - 1) * 1.0, // Starts at 3% of enemy MAX HP per stack per tick
+        dur: 6.0
       };
     }
 
     function getVacuumStats(lvl = state.ab.vacuum.lvl) {
-      const pps = lvl <= 0 ? 0 : 0.08 + (lvl - 1) * 0.025;
+      const pps = lvl <= 0 ? 0 : 0.08 + (lvl - 1) * 0.035;
       return {
-        magnetR: Math.round(110 + lvl * 38),
         pps,
         cd: pps > 0 ? 1 / pps : 999,
-        waveR: Math.round(320 + lvl * 95),
-        bonusXpPct: lvl * 14,
-        pullSpeed: 460 + lvl * 65
+        magnetR: 115 + lvl * 48,
+        pullSpeed: 440 + lvl * 70,
+        xpMultPct: lvl * 15
       };
     }
 
     function getArmorStats(lvl = state.ab.armor.lvl) {
-      const dr = lvl <= 0 ? 0 : 0.90 * (1 - 1 / (1 + 0.22 * lvl)); // Smoothly approaches 90%
+      // Smooth asymptotic DR approaching 90%
+      const dr = lvl <= 0 ? 0 : 0.90 * (1 - 1 / (1 + 0.22 * lvl));
       return {
         dr,
-        flat: lvl * 2,
-        hpBonus: lvl * 22,
-        spdBonus: lvl * 6
+        flat: lvl * 2.5,
+        bonusHp: lvl * 25
       };
     }
 
-    function getLifestealStats(lvl = state.ab.lifesteal.lvl) {
+    function getBloodPactStats(lvl = state.ab.lifesteal.lvl) {
       return {
-        pct: lvl <= 0 ? 0 : 4 + (lvl - 1) * 2.5,
-        hpBonus: lvl * 15
+        lifestealPct: lvl <= 0 ? 0 : 4 + (lvl - 1) * 2.5,
+        healEffMult: 1 + lvl * 0.12,
+        bonusHp: lvl * 15
       };
     }
 
     const ABILITY_META = [
       {
-        key: 'aura', name: 'Dark Pulse Aura', icon: '🟣', tag: 'AoE Pulse',
+        key: 'aura', name: 'Dark Demon Aura', icon: '🟣', tag: 'Body Pulse',
         desc: (l) => {
           const c = getAuraStats(l), n = getAuraStats(l + 1);
-          return `Crimson-violet ring: <b>${c.damage}→${n.damage} DMG</b> · Speed <b>${c.pps.toFixed(2)}→${n.pps.toFixed(2)}/s</b> · Range <b>${c.radius}→${n.radius}px</b>.`;
-        }
-      },
-      {
-        key: 'poison', name: 'Venomous Slow Pulse', icon: '☠️', tag: 'Max-HP% Poison',
-        desc: (l) => {
-          const c = getPoisonStats(l), n = getPoisonStats(l + 1);
-          return l === 0
-            ? `Slows <b>${n.slowPct}%</b> & applies stacking <b>${n.pctMaxHp.toFixed(1)}% Max-HP/s</b> poison · <b>${n.pps.toFixed(2)}/s</b> · Range <b>${n.radius}px</b>.`
-            : `Stacking Poison <b>${c.pctMaxHp.toFixed(1)}%→${n.pctMaxHp.toFixed(1)}% Max-HP/s</b> · Slow <b>${c.slowPct}%→${n.slowPct}%</b> · Speed <b>${c.pps.toFixed(2)}→${n.pps.toFixed(2)}/s</b> · Range <b>${c.radius}→${n.radius}px</b>.`;
+          return `Pulses/s: ${c.pps.toFixed(2)} → ${n.pps.toFixed(2)} · Range: ${c.radius} → ${n.radius}px · DMG: ${c.damage} → ${n.damage}.`;
         }
       },
       {
         key: 'spits', name: 'Heat-Seeking Spits', icon: '🔥', tag: 'Homing + Leech',
         desc: (l) => {
           const c = getSpitStats(l), n = getSpitStats(l + 1);
-          return `Bolts <b>${c.count}→${n.count}</b> · <b>${c.damage}→${n.damage} DMG</b> · Speed <b>${c.sps.toFixed(2)}→${n.sps.toFixed(2)}/s</b> · Range <b>${c.range}→${n.range}px</b> · Leech <b>${c.leechPct.toFixed(1)}%→${n.leechPct.toFixed(1)}%</b>.`;
+          return l === 0
+            ? `Fires ${n.count} homing bolt (${n.pps.toFixed(2)}/s, ${n.range}px range, ${n.damage} DMG) with ${n.lifestealPct.toFixed(1)}% passive lifesteal.`
+            : `Bolts: ${c.count}→${n.count} · Shots/s: ${c.pps.toFixed(2)}→${n.pps.toFixed(2)} · Range: ${c.range}→${n.range}px · Leech: ${c.lifestealPct.toFixed(1)}%→${n.lifestealPct.toFixed(1)}%.`;
         }
       },
       {
-        key: 'orbit', name: 'Abyssal Orbitals', icon: '💠', tag: 'Cyan Orbit',
+        key: 'orbit', name: 'Astral Orbitals', icon: '💠', tag: 'Orbiting Orbs',
         desc: (l) => {
           const c = getOrbitStats(l), n = getOrbitStats(l + 1);
           if (l === 0) {
-            return `Summons <b>1 cyan orb</b> orbiting Speaki for <b>${n.damage} DMG</b> · Orbit Speed <b>${n.rotSpeed.toFixed(2)} rad/s</b> · Range <b>${n.radius}px</b>.`;
+            return `Summons ${n.orbs} cyan energy orbs orbiting Speaki (${n.damage} DMG, ${n.spinSpeed.toFixed(2)} rad/s). Max 10 orbs.`;
           }
-          if (l >= 10) {
-            return `<span style="color:#22d3ee;font-weight:800;">Orbs: 10/10 (MAX) • Overdrive Speed Boost!</span> Speed <b>${c.rotSpeed.toFixed(2)}→${n.rotSpeed.toFixed(2)} rad/s</b> · <b>${c.damage}→${n.damage} DMG</b> · Range <b>${c.radius}→${n.radius}px</b>.`;
+          if (l < 9) {
+            const maxTag = n.orbs === 10 ? ' (MAX)' : '';
+            return `Orbs: ${c.orbs} → ${n.orbs}${maxTag} · DMG: ${c.damage} → ${n.damage} · Radius: ${Math.round(c.radius)} → ${Math.round(n.radius)}px.`;
           }
-          return `Orbs <b>${c.count}→${n.count}/10</b> · <b>${c.damage}→${n.damage} DMG</b> · Speed <b>${c.rotSpeed.toFixed(2)}→${n.rotSpeed.toFixed(2)} rad/s</b> · Range <b>${c.radius}→${n.radius}px</b>.`;
+          return `Orbs: 10 (MAX) · Spin Speed: ${c.spinSpeed.toFixed(2)} → ${n.spinSpeed.toFixed(2)} rad/s (+22%) · DMG: ${c.damage} → ${n.damage}.`;
         }
       },
       {
-        key: 'spikes', name: 'Random Abyssal Spikes', icon: '⚔️', tag: 'Ground AoE',
+        key: 'spikes', name: 'Abyssal Spikes', icon: '⚔️', tag: 'Random Spikes',
         desc: (l) => {
           const c = getSpikeStats(l), n = getSpikeStats(l + 1);
           return l === 0
-            ? `Erupts <b>${n.count} spikes</b> for <b>${n.damage} DMG</b> · <b>${n.cps.toFixed(2)}/s</b> · Range <b>${n.targetRange}px</b> (AoE ${n.aoeRadius}px).`
-            : `Spikes <b>${c.count}→${n.count}</b> · <b>${c.damage}→${n.damage} DMG</b> · Speed <b>${c.cps.toFixed(2)}→${n.cps.toFixed(2)}/s</b> · Range <b>${c.targetRange}→${n.targetRange}px</b>.`;
+            ? `Erupts ${n.count} ground spikes (${n.pps.toFixed(2)}/s, ${n.radius}px radius) for ${n.damage} AoE DMG.`
+            : `Casts/s: ${c.pps.toFixed(2)}→${n.pps.toFixed(2)} · Spikes: ${c.count}→${n.count} · Range: ${c.radius}→${n.radius}px · DMG: ${c.damage}→${n.damage}.`;
         }
       },
       {
-        key: 'vacuum', name: 'Void XP Vacuum', icon: '🌀', tag: 'XP Magnet',
+        key: 'poison', name: 'Miasma Pulse', icon: '☠️', tag: 'Slow + MaxHP%',
+        desc: (l) => {
+          const c = getPoisonStats(l), n = getPoisonStats(l + 1);
+          return l === 0
+            ? `Toxic wave (${n.pps.toFixed(2)}/s, ${n.radius}px) slows ${Math.round(n.slowPct*100)}% & inflicts stacking ${n.maxHpPct.toFixed(1)}% Max-HP/tick poison.`
+            : `Pulses/s: ${c.pps.toFixed(2)}→${n.pps.toFixed(2)} · Range: ${c.radius}→${n.radius}px · Poison: ${c.maxHpPct.toFixed(1)}%→${n.maxHpPct.toFixed(1)}% Max HP/stack.`;
+        }
+      },
+      {
+        key: 'vacuum', name: 'Soul Vacuum', icon: '🌀', tag: 'XP Vacuum',
         desc: (l) => {
           const c = getVacuumStats(l), n = getVacuumStats(l + 1);
-          return `Magnet <b>${c.magnetR}→${n.magnetR}px</b> · Pulse <b>${c.pps.toFixed(2)}→${n.pps.toFixed(2)}/s</b> · Wave <b>${n.waveR}px</b> · Bonus XP <b>+${n.bonusXpPct}%</b>.`;
+          return `Pulses/s: ${c.pps.toFixed(2)}→${n.pps.toFixed(2)} · Range: ${c.magnetR}→${n.magnetR}px · Bonus XP: +${c.xpMultPct}%→+${n.xpMultPct}%.`;
         }
       },
       {
-        key: 'armor', name: 'Abyssal Carapace', icon: '🛡️', tag: 'Damage Reduction',
+        key: 'armor', name: 'Abyssal Aegis', icon: '🛡️', tag: 'Damage Reduction',
         desc: (l) => {
           const c = getArmorStats(l), n = getArmorStats(l + 1);
-          return `DR <b>${Math.round(c.dr*100)}%→${Math.round(n.dr*100)}%</b> · Flat Block <b>-${n.flat}</b> · <b>+22 Max HP</b> & <b>+6 Speed</b>.`;
+          return `DR: ${Math.round(c.dr*100)}% → ${Math.round(n.dr*100)}% · Flat Armor: ${c.flat.toFixed(1)} → ${n.flat.toFixed(1)} · +25 Max HP.`;
         }
       },
       {
-        key: 'lifesteal', name: 'Blood Siphon', icon: '🩸', tag: 'All-Dmg Heal',
+        key: 'lifesteal', name: 'Blood Pact', icon: '🩸', tag: 'Damage → Heal',
         desc: (l) => {
-          const c = getLifestealStats(l), n = getLifestealStats(l + 1);
-          return `Heals <b>${c.pct.toFixed(1)}%→${n.pct.toFixed(1)}%</b> of ALL damage dealt from every ability · <b>+15 Max HP</b>.`;
+          const c = getBloodPactStats(l), n = getBloodPactStats(l + 1);
+          return `All-DMG Lifesteal: ${c.lifestealPct.toFixed(1)}% → ${n.lifestealPct.toFixed(1)}% · Heal Eff: ${Math.round(c.healEffMult*100)}%→${Math.round(n.healEffMult*100)}% · +15 Max HP.`;
         }
       }
     ];
@@ -1196,10 +1237,10 @@
       const p = state.player;
       p.xp -= p.xpToNext;
       p.level++;
-      p.xpToNext = Math.round(10 + p.level * 6 + Math.pow(p.level, 1.35) * 2.2);
-      p.levelUpExprTimer = 1.8;
+      p.xpToNext = Math.round(10 + p.level * 6 + Math.pow(p.level, 1.36) * 2.2);
+      p.levelUpExprTimer = 1.6;
       SfxSys.levelUp();
-      VoiceMgr.play('levelup');
+      VoiceSys.play('levelup');
 
       const pool = [...ABILITY_META];
       state.choices = [];
@@ -1231,12 +1272,6 @@
         wrap.appendChild(btn);
       });
 
-      // Draw Speaki Level-Up avatar in modal
-      lCtx.clearRect(0, 0, 66, 66);
-      const a = ASSETS.speakiLevelUp.loaded ? ASSETS.speakiLevelUp : (ASSETS.speakiHappy.loaded ? ASSETS.speakiHappy : null);
-      if (a) lCtx.drawImage(a.img, 4, 4, 58, 58);
-      else drawProceduralSpeaki(lCtx, 33, 36, 18, false, 1, false);
-
       state.mode = 'LEVEL_UP';
       document.getElementById('levelUpScreen').classList.remove('hidden');
     }
@@ -1245,19 +1280,17 @@
       if (state.mode !== 'LEVEL_UP') return;
       const m = state.choices[idx];
       if (!m) return;
-
       state.ab[m.key].lvl++;
-      VoiceMgr.play('upgrade');
+      VoiceSys.play('upgrade');
 
-      // Apply max HP / heal bonuses
-      const p = state.player;
-      let bonusHp = 6;
-      if (m.key === 'armor') bonusHp += 22;
-      if (m.key === 'lifesteal') bonusHp += 15;
-      p.maxHp += bonusHp;
-      p.hp = Math.min(p.maxHp, p.hp + bonusHp + 8);
+      // Apply Max HP bonuses cleanly
+      let hpAdd = 6;
+      if (m.key === 'armor') hpAdd += 25;
+      if (m.key === 'lifesteal') hpAdd += 15;
+      state.player.maxHp += hpAdd;
+      state.player.hp = Math.min(state.player.maxHp, state.player.hp + hpAdd + 10);
 
-      if (m.key === 'vacuum') triggerVacuumPulse();
+      if (m.key === 'vacuum') triggerVacuumVortex();
 
       state.mode = 'PLAYING';
       document.getElementById('levelUpScreen').classList.add('hidden');
@@ -1269,24 +1302,23 @@
       const bar = document.getElementById('abilityBar');
       bar.innerHTML = ABILITY_META.map((m) => {
         const lvl = state.ab[m.key].lvl;
-        const isOver = m.key === 'orbit' && lvl > 10;
-        return `<div class="ab-slot ${lvl === 0 ? 'inactive' : ''} ${isOver ? 'overdrive' : ''}" title="${m.name}">
+        return `<div class="ab-slot ${lvl === 0 ? 'inactive' : ''}" title="${m.name}">
           <span>${m.icon}</span><span class="ab-lvl">Lv.${lvl}</span>
         </div>`;
       }).join('');
     }
 
     /*************************************************************************
-     * 7. COMBAT HELPERS (Damage, Siphon, Vacuum, Enemy Spawner)
+     * 7. COMBAT HELPERS (Damage, Lifesteal, Stacking Max-HP Poison, Spawner)
      *************************************************************************/
     function spawnDmgNum(x, y, text, color = '#ffffff', size = 13) {
-      if (!showDamageText) return;
+      if (!showDmgNums) return;
       if (state.dmgNums.length > 95) state.dmgNums.shift();
       state.dmgNums.push({
         x: x + (Math.random() - 0.5) * 14,
         y: y - 10,
         text, color, size,
-        vy: -48 - Math.random() * 20,
+        vy: -48 - Math.random() * 18,
         life: 0.7, maxLife: 0.7
       });
     }
@@ -1299,70 +1331,56 @@
         state.particles.push({
           x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s,
           r: r * (0.6 + Math.random() * 0.8),
-          color, life: 0.3 + Math.random() * 0.32, maxLife: 0.62
+          color, life: 0.3 + Math.random() * 0.3, maxLife: 0.6
         });
       }
     }
 
-    function triggerVacuumPulse() {
-      const vs = getVacuumStats();
-      state.vacuumActiveTimer = 2.8;
-      state.player.levelUpExprTimer = Math.max(state.player.levelUpExprTimer, 1.3);
+    function triggerVacuumVortex() {
+      state.vacuumActiveTimer = 3.2;
+      state.player.levelUpExprTimer = Math.max(state.player.levelUpExprTimer, 1.4);
       SfxSys.vacuum();
       state.waves.push({
         x: state.player.x, y: state.player.y,
-        r: 14, maxR: vs.waveR,
-        color: '#f59e0b', fill: 'rgba(245,158,11,0.08)',
+        r: 14, maxR: Math.max(viewW, viewH) * 0.75,
+        color: '#22d3ee', fill: 'rgba(34,211,238,0.06)',
         lw: 5, life: 0.52, maxLife: 0.52
       });
-      // Mark all XP gems within waveR to magnetize directly into Speaki
-      for (const g of state.gems) {
-        if (Math.hypot(g.x - state.player.x, g.y - state.player.y) <= vs.waveR) {
-          g.vacuumed = true;
-        }
-      }
     }
 
-    function healPlayer(amount, showParticle = false) {
+    function applyHeal(amount) {
       if (amount <= 0) return;
       const p = state.player;
       const before = p.hp;
       p.hp = Math.min(p.maxHp, p.hp + amount);
-      const gained = Math.round(p.hp - before);
-      if (gained >= 1 && showParticle) {
-        spawnDmgNum(p.x, p.y - 24, `+${gained}`, '#4ade80', 13);
-        spawnParticles(p.x, p.y, '#ef4444', 3, 55, 2.5);
-      }
+      const gained = p.hp - before;
+      if (gained > 0) state.totalHealed += gained;
+      if (gained >= 1) spawnDmgNum(p.x, p.y - 24, `+${Math.round(gained)}`, '#4ade80', 13);
     }
 
-    function damageEnemy(e, rawDmg, color = '#ffffff', isCrit = false, extraLeechPct = 0) {
+    function damageEnemy(e, rawDmg, color = '#ffffff', isCrit = false, extraLifestealPct = 0) {
       if (e.hp <= 0) return;
       const dmg = Math.max(1, Math.round(rawDmg));
       e.hp -= dmg;
+      state.totalDamage += dmg;
       e.hitFlash = 0.12;
       SfxSys.hit();
       spawnDmgNum(e.x, e.y - e.radius, `${dmg}`, isCrit ? '#fbbf24' : color, isCrit ? 17 : 13);
 
-      // Blood Siphon (all damage) + any ability-specific passive lifesteal (e.g. Heat-Seeking Spits)
-      const totalLeech = getLifestealStats().pct + extraLeechPct;
-      if (totalLeech > 0) {
-        const healAmt = dmg * (totalLeech / 100);
-        if (extraLeechPct > 0) {
-          // Immediate heal for Spit passive lifesteal
-          healPlayer(dmg * (extraLeechPct / 100), Math.random() < 0.35);
-        }
-        const siphonHeal = dmg * (getLifestealStats().pct / 100);
-        if (siphonHeal > 0) {
-          if (state.siphonOrbs.length < 40) {
-            state.siphonOrbs.push({
-              x: e.x, y: e.y,
-              vx: (Math.random() - 0.5) * 90,
-              vy: (Math.random() - 0.5) * 90,
-              heal: siphonHeal
-            });
-          } else {
-            healPlayer(siphonHeal, false);
-          }
+      // Blood Pact + optional Heat-Seeking Spit passive lifesteal
+      const bp = getBloodPactStats();
+      const totalLsPct = bp.lifestealPct + extraLifestealPct;
+      if (totalLsPct > 0) {
+        const healAmt = dmg * (totalLsPct / 100) * bp.healEffMult;
+        if (state.siphonOrbs.length < 40) {
+          state.siphonOrbs.push({
+            x: e.x, y: e.y,
+            vx: (Math.random() - 0.5) * 90,
+            vy: (Math.random() - 0.5) * 90,
+            heal: healAmt
+          });
+        } else {
+          applyHeal(healAmt);
         }
       }
 
@@ -1371,31 +1389,27 @@
 
     function killEnemy(e) {
       state.kills++;
-      spawnParticles(
-        e.x, e.y,
-        e.isBoss ? '#f59e0b' : (e.elite ? '#ec4899' : e.color),
-        e.isBoss ? 32 : 12,
-        e.isBoss ? 240 : 130,
-        e.isBoss ? 4.8 : 3.2
-      );
+      spawnParticles(e.x, e.y, e.isBoss ? '#f59e0b' : (e.elite ? '#ec4899' : e.color), e.isBoss ? 30 : 11, e.isBoss ? 230 : 130, e.isBoss ? 4.8 : 3.2);
 
       if (e.isBoss) {
-        VoiceMgr.play('boss');
+        VoiceSys.play('boss');
         for (let i = 0; i < 10; i++) {
           state.gems.push({
             x: e.x + (Math.random() - 0.5) * 70,
             y: e.y + (Math.random() - 0.5) * 70,
-            val: 20 + state.threat * 6, r: 7.5, color: '#f59e0b', vacuumed: false
+            val: 20 + state.threat * 6, r: 7.5, color: '#f59e0b', isHeal: i === 0
           });
         }
         state.screenShake = Math.max(state.screenShake, 12);
       } else {
-        const tierColor = e.elite ? '#f59e0b' : (e.xpVal >= 3 ? '#c084fc' : '#38bdf8');
+        const isHeal = Math.random() < 0.035;
+        const tierColor = isHeal ? '#4ade80' : (e.elite ? '#f59e0b' : (e.xpVal >= 3 ? '#c084fc' : '#38bdf8'));
         state.gems.push({
           x: e.x, y: e.y,
           val: e.xpVal,
-          r: e.elite ? 7 : (e.xpVal >= 3 ? 5.8 : 4.6),
-          color: tierColor, vacuumed: false
+          r: isHeal ? 6.5 : (e.elite ? 7 : (e.xpVal >= 3 ? 5.8 : 4.6)),
+          color: tierColor,
+          isHeal
         });
       }
     }
@@ -1410,20 +1424,21 @@
       const tMin = state.time / 60;
       const hpScale = 1 + tMin * 0.88 + Math.pow(tMin, 1.55) * 0.4;
       const dmgScale = 1 + tMin * 0.38;
-      const spdScale = Math.min(1.9, 1 + tMin * 0.08);
+      const spdScale = Math.min(1.85, 1 + tMin * 0.08);
 
       if (isBoss) {
-        VoiceMgr.play('boss');
+        SfxSys.boss();
+        VoiceSys.play('boss');
         state.enemies.push({
-          id: nextEnemyId++,
+          uid: nextEnemyUid++,
           x, y, type: 'boss', isBoss: true, elite: false,
           radius: 40, hp: 580 * hpScale, maxHp: 580 * hpScale,
           speed: 80 * spdScale, damage: 24 * dmgScale,
-          xpVal: 90, kbResist: 0.92, color: '#a855f7',
+          xpVal: 80, kbResist: 0.92, color: '#a855f7',
           facing: 1, hitFlash: 0, phase: 0,
           slowTimer: 0, slowMult: 1,
-          poisonStacks: 0, poisonPct: 0, poisonTimer: 0, poisonTick: 0,
-          orbitHitCd: 0,
+          poisonTimer: 0, poisonStacks: 0, poisonPctPerStack: 0, poisonTick: 0,
+          orbHitCd: {},
           lungeCd: 4.5, lungeTelegraph: 0, lungeTime: 0, lungeVx: 0, lungeVy: 0
         });
         return;
@@ -1431,20 +1446,20 @@
 
       const roll = Math.random();
       let type = 'slime';
-      if (state.threat >= 3 && roll > 0.65) type = 'skeleton';
-      else if (state.threat >= 2 && roll > 0.40) type = 'imp';
+      if (state.threat >= 3 && roll > 0.66) type = 'skeleton';
+      else if (state.threat >= 2 && roll > 0.42) type = 'imp';
 
       const eliteChance = Math.min(0.28, Math.max(0, (state.threat - 2) * 0.04));
       const elite = Math.random() < eliteChance;
 
       const base = {
-        slime:    { r: 17, hp: 30, spd: 86,  dmg: 8,  xp: 1, kbr: 0.12, color: '#7e22ce' },
-        imp:      { r: 16, hp: 25, spd: 134, dmg: 10, xp: 2, kbr: 0.10, color: '#e11d48' },
-        skeleton: { r: 19, hp: 55, spd: 96,  dmg: 14, xp: 3, kbr: 0.35, color: '#94a3b8' }
+        slime:    { r: 17, hp: 28, spd: 86,  dmg: 8,  xp: 1, kbr: 0.12, color: '#7e22ce' },
+        imp:      { r: 16, hp: 24, spd: 132, dmg: 10, xp: 2, kbr: 0.10, color: '#e11d48' },
+        skeleton: { r: 19, hp: 52, spd: 96,  dmg: 14, xp: 3, kbr: 0.35, color: '#94a3b8' }
       }[type];
 
       state.enemies.push({
-        id: nextEnemyId++,
+        uid: nextEnemyUid++,
         x, y, type, isBoss: false, elite,
         radius: elite ? base.r * 1.25 : base.r,
         hp: base.hp * hpScale * (elite ? 2.4 : 1),
@@ -1456,27 +1471,22 @@
         color: base.color,
         facing: 1, hitFlash: 0, phase: Math.random() * Math.PI * 2,
         slowTimer: 0, slowMult: 1,
-        poisonStacks: 0, poisonPct: 0, poisonTimer: 0, poisonTick: 0,
-        orbitHitCd: 0,
+        poisonTimer: 0, poisonStacks: 0, poisonPctPerStack: 0, poisonTick: 0,
+        orbHitCd: {},
         dashCd: 2.5 + Math.random() * 2, dashTele: 0, dashTime: 0, dashVx: 0, dashVy: 0,
         trailTimer: 0
       });
     }
 
     /*************************************************************************
-     * 8. FIXED-TIMESTEP SIMULATION STEP (1x / 2x / 4x Accurate Sub-Stepping)
+     * 8. FIXED-TIMESTEP SIMULATION STEP (Accurate at 1x, 2x, and 4x Speed)
      *************************************************************************/
-    const FIXED_DT = 1 / 60;
-    let accumulator = 0;
-
-    function fixedUpdate(dt) {
+    function stepSimulation(dt) {
       if (state.mode !== 'PLAYING') return;
       state.time += dt;
       state.threat = 1 + Math.floor(state.time / 25);
 
       const p = state.player;
-      const armor = getArmorStats();
-      const moveSpeed = p.baseSpeed + armor.spdBonus;
 
       // Player movement
       let mx = 0, my = 0;
@@ -1491,8 +1501,8 @@
         mx /= l; my /= l;
       }
 
-      p.vx = mx * moveSpeed;
-      p.vy = my * moveSpeed;
+      p.vx = mx * p.speed;
+      p.vy = my * p.speed;
       p.x += p.vx * dt;
       p.y += p.vy * dt;
       if (Math.abs(mx) > 0.05) p.facing = mx > 0 ? 1 : -1;
@@ -1524,7 +1534,7 @@
       state.spawnTimer += dt;
       if (state.spawnTimer >= spawnInt && state.enemies.length < 230) {
         state.spawnTimer = 0;
-        const count = 1 + Math.floor(Math.min(5, state.time / 40));
+        const count = 1 + Math.floor(Math.min(5, state.time / 38));
         for (let i = 0; i < count; i++) spawnEnemy(false);
       }
       if (state.time >= state.nextBossTime) {
@@ -1532,15 +1542,14 @@
         spawnEnemy(true);
       }
 
-      // --- Ability 1: Dark Pulse Aura ---
+      // --- Ability 1: Dark Demon Aura ---
       if (state.ab.aura.lvl > 0) {
         const au = getAuraStats();
         state.ab.aura.timer += dt;
         if (state.ab.aura.timer >= au.cd) {
           state.ab.aura.timer -= au.cd;
-          p.demonTimer = Math.max(p.demonTimer, 0.52);
+          p.demonTimer = Math.max(p.demonTimer, 0.5);
           SfxSys.aura();
-          if (Math.random() < 0.16) VoiceMgr.play('start');
           state.waves.push({
             x: p.x, y: p.y, r: 12, maxR: au.radius,
             color: '#c084fc', fill: 'rgba(168,85,247,0.12)',
@@ -1552,7 +1561,7 @@
             if (d <= au.radius + e.radius) {
               damageEnemy(e, au.damage, '#e879f9', false);
               if (d > 1) {
-                const kb = 30 * (1 - e.kbResist);
+                const kb = 28 * (1 - e.kbResist);
                 e.x += (dx / d) * kb;
                 e.y += (dy / d) * kb;
               }
@@ -1561,33 +1570,7 @@
         }
       }
 
-      // --- Ability 2: Venomous Slow Pulse (Stacking Max-HP% Poison) ---
-      if (state.ab.poison.lvl > 0) {
-        const po = getPoisonStats();
-        state.ab.poison.timer += dt;
-        if (state.ab.poison.timer >= po.cd) {
-          state.ab.poison.timer -= po.cd;
-          SfxSys.poison();
-          state.waves.push({
-            x: p.x, y: p.y, r: 12, maxR: po.radius,
-            color: '#22c55e', fill: 'rgba(34,197,94,0.1)',
-            lw: 6, life: 0.45, maxLife: 0.45
-          });
-          for (const e of state.enemies) {
-            if (Math.hypot(e.x - p.x, e.y - p.y) <= po.radius + e.radius) {
-              e.slowTimer = Math.max(e.slowTimer, po.dur);
-              e.slowMult = 1 - po.slowPct / 100;
-              // STRICT STACKING MAX-HP% POISON: +1 stack every hit, refreshes timer
-              e.poisonStacks += 1;
-              e.poisonPct = Math.max(e.poisonPct, po.pctMaxHp);
-              e.poisonTimer = po.dur;
-              spawnParticles(e.x, e.y - e.radius * 0.4, '#4ade80', 4, 48, 2.5);
-            }
-          }
-        }
-      }
-
-      // --- Ability 3: Heat-Seeking Spits (+1 Bolt/Lvl + Passive Lifesteal) ---
+      // --- Ability 2: Heat-Seeking Spits (with Passive Lifesteal) ---
       if (state.ab.spits.lvl > 0 && state.enemies.length > 0) {
         const sp = getSpitStats();
         state.ab.spits.timer += dt;
@@ -1602,74 +1585,102 @@
               vx: Math.cos(ang) * sp.speed,
               vy: Math.sin(ang) * sp.speed,
               speed: sp.speed, damage: sp.damage,
-              range: sp.range, leechPct: sp.leechPct,
-              life: 3.0, trail: []
+              range: sp.range, lifestealPct: sp.lifestealPct,
+              life: 3.2, trail: []
             });
           }
         }
       }
 
-      // --- Ability 4: Abyssal Orbitals (Electric Cyan, Hard Max 10, Overdrive Speed) ---
+      // --- Ability 3: Astral Orbitals (Cyan Orbs, Max 10 -> Infinite Spin Speed) ---
       if (state.ab.orbit.lvl > 0) {
         const ob = getOrbitStats();
-        state.orbitAngle += ob.rotSpeed * dt;
-        while (state.orbitTrails.length < ob.count) state.orbitTrails.push([]);
-        if (state.orbitTrails.length > ob.count) state.orbitTrails.length = ob.count;
+        state.orbitAngle += ob.spinSpeed * dt;
+        while (state.orbitTrails.length < ob.orbs) state.orbitTrails.push([]);
+        if (state.orbitTrails.length > ob.orbs) state.orbitTrails.length = ob.orbs;
 
-        for (let i = 0; i < ob.count; i++) {
-          const ang = state.orbitAngle + (i / ob.count) * Math.PI * 2;
+        for (let k = 0; k < ob.orbs; k++) {
+          const ang = state.orbitAngle + (k / ob.orbs) * Math.PI * 2;
           const ox = p.x + Math.cos(ang) * ob.radius;
           const oy = p.y + Math.sin(ang) * ob.radius;
-          const trail = state.orbitTrails[i];
-          trail.push({ x: ox, y: oy });
-          if (trail.length > 8) trail.shift();
+          const tr = state.orbitTrails[k];
+          tr.push({ x: ox, y: oy });
+          if (tr.length > 8) tr.shift();
 
           for (const e of state.enemies) {
-            if (e.hp <= 0 || e.orbitHitCd > 0) continue;
+            if (e.hp <= 0) continue;
+            const lastHit = e.orbHitCd[k] || 0;
+            if (state.time - lastHit < 0.22) continue;
             const dx = e.x - ox, dy = e.y - oy;
-            if (Math.hypot(dx, dy) <= e.radius + 11) {
-              e.orbitHitCd = 0.22; // Short per-enemy hit cooldown per pass
-              SfxSys.orbitHit();
+            const d = Math.hypot(dx, dy);
+            if (d <= e.radius + 11) {
+              e.orbHitCd[k] = state.time;
+              SfxSys.orbit();
               damageEnemy(e, ob.damage, '#22d3ee', false);
-              spawnParticles(ox, oy, '#22d3ee', 5, 90, 2.5);
-              const d = Math.hypot(e.x - p.x, e.y - p.y) || 1;
-              const kb = 18 * (1 - e.kbResist);
-              e.x += ((e.x - p.x) / d) * kb;
-              e.y += ((e.y - p.y) / d) * kb;
+              spawnParticles(ox, oy, '#22d3ee', 4, 80, 2.4);
+              if (d > 1) {
+                const kb = 16 * (1 - e.kbResist);
+                e.x += (dx / d) * kb;
+                e.y += (dy / d) * kb;
+              }
             }
           }
         }
       }
 
-      // --- Ability 5: Random Abyssal Spikes ---
+      // --- Ability 4: Abyssal Spikes ---
       if (state.ab.spikes.lvl > 0 && state.enemies.length > 0) {
         const sk = getSpikeStats();
         state.ab.spikes.timer += dt;
         if (state.ab.spikes.timer >= sk.cd) {
           state.ab.spikes.timer -= sk.cd;
           p.demonTimer = Math.max(p.demonTimer, 0.5);
-          const inRange = state.enemies.filter((e) => Math.hypot(e.x - p.x, e.y - p.y) <= sk.targetRange);
-          const pool = inRange.length > 0 ? inRange : state.enemies;
           for (let i = 0; i < sk.count; i++) {
-            const target = pool[Math.floor(Math.random() * pool.length)];
+            const target = state.enemies[Math.floor(Math.random() * state.enemies.length)];
             if (!target) break;
             state.spikes.push({
               x: target.x + (Math.random() - 0.5) * 32,
               y: target.y + (Math.random() - 0.5) * 32,
-              radius: sk.aoeRadius, damage: sk.damage,
+              radius: sk.radius, damage: sk.damage,
               telegraph: 0.42, active: 0.38, erupted: false
             });
           }
         }
       }
 
-      // --- Ability 6: Void XP Vacuum ---
+      // --- Ability 5: Miasma Pulse (Slow + Stacking Max-HP% Poison) ---
+      if (state.ab.poison.lvl > 0) {
+        const po = getPoisonStats();
+        state.ab.poison.timer += dt;
+        if (state.ab.poison.timer >= po.cd) {
+          state.ab.poison.timer -= po.cd;
+          p.demonTimer = Math.max(p.demonTimer, 0.45);
+          SfxSys.poison();
+          state.waves.push({
+            x: p.x, y: p.y, r: 12, maxR: po.radius,
+            color: '#22c55e', fill: 'rgba(34,197,94,0.1)',
+            lw: 6, life: 0.45, maxLife: 0.45
+          });
+          for (const e of state.enemies) {
+            if (Math.hypot(e.x - p.x, e.y - p.y) <= po.radius + e.radius) {
+              e.slowTimer = Math.max(e.slowTimer, po.dur);
+              e.slowMult = Math.min(e.slowMult, 1 - po.slowPct);
+              // Infinite poison stacking & refresh 6s duration
+              e.poisonStacks = (e.poisonStacks || 0) + 1;
+              e.poisonPctPerStack = Math.max(e.poisonPctPerStack || 0, po.maxHpPct);
+              e.poisonTimer = po.dur;
+            }
+          }
+        }
+      }
+
+      // --- Ability 6: Soul Vacuum (Periodic Pulse + Pickup Radius) ---
       if (state.ab.vacuum.lvl > 0) {
         const vs = getVacuumStats();
         state.ab.vacuum.timer += dt;
         if (state.ab.vacuum.timer >= vs.cd) {
           state.ab.vacuum.timer -= vs.cd;
-          triggerVacuumPulse();
+          triggerVacuumVortex();
         }
       }
 
@@ -1681,15 +1692,14 @@
 
         let nearest = null, bestD = pr.range;
         for (const e of state.enemies) {
-          if (e.hp <= 0) continue;
           const d = Math.hypot(e.x - pr.x, e.y - pr.y);
           if (d < bestD) { bestD = d; nearest = e; }
         }
         if (nearest) {
           const tx = (nearest.x - pr.x) / Math.max(1, bestD);
           const ty = (nearest.y - pr.y) / Math.max(1, bestD);
-          pr.vx += (tx * pr.speed - pr.vx) * Math.min(1, dt * 10);
-          pr.vy += (ty * pr.speed - pr.vy) * Math.min(1, dt * 10);
+          pr.vx += (tx * pr.speed - pr.vx) * Math.min(1, dt * 9.5);
+          pr.vy += (ty * pr.speed - pr.vy) * Math.min(1, dt * 9.5);
           const s = Math.hypot(pr.vx, pr.vy) || 1;
           pr.vx = (pr.vx / s) * pr.speed;
           pr.vy = (pr.vy / s) * pr.speed;
@@ -1700,18 +1710,17 @@
         if (pr.trail.length > 7) pr.trail.shift();
 
         for (const e of state.enemies) {
-          if (e.hp <= 0) continue;
           if (Math.hypot(e.x - pr.x, e.y - pr.y) <= e.radius + 9) {
             const crit = Math.random() < 0.16;
-            damageEnemy(e, crit ? pr.damage * 1.5 : pr.damage, '#f472b6', crit, pr.leechPct);
-            spawnParticles(pr.x, pr.y, '#ec4899', 6, 95, 2.8);
+            damageEnemy(e, crit ? pr.damage * 1.5 : pr.damage, '#f43f5e', crit, pr.lifestealPct);
+            spawnParticles(pr.x, pr.y, '#f43f5e', 6, 95, 2.8);
             state.projectiles.splice(i, 1);
             break;
           }
         }
       }
 
-      // Update Ground Spikes
+      // Update Abyssal Spikes
       for (let i = state.spikes.length - 1; i >= 0; i--) {
         const s = state.spikes[i];
         if (s.telegraph > 0) {
@@ -1720,15 +1729,15 @@
           if (!s.erupted) {
             s.erupted = true;
             SfxSys.spike();
-            VoiceMgr.play('knockback');
-            spawnParticles(s.x, s.y, '#c084fc', 12, 160, 3.6);
+            VoiceSys.play('knockback');
+            spawnParticles(s.x, s.y, '#c084fc', 12, 155, 3.6);
             for (const e of state.enemies) {
               const dx = e.x - s.x, dy = e.y - s.y;
               const d = Math.hypot(dx, dy);
               if (d <= s.radius + e.radius) {
                 damageEnemy(e, s.damage, '#c084fc', true);
                 if (d > 1) {
-                  const kb = 36 * (1 - e.kbResist);
+                  const kb = 32 * (1 - e.kbResist);
                   e.x += (dx / d) * kb;
                   e.y += (dy / d) * kb;
                 }
@@ -1747,29 +1756,32 @@
         if (e.hp <= 0) { state.enemies.splice(i, 1); continue; }
         if (e.isBoss) activeBoss = e;
         if (e.hitFlash > 0) e.hitFlash -= dt;
-        if (e.orbitHitCd > 0) e.orbitHitCd -= dt;
 
         let spdMult = 1;
         if (e.slowTimer > 0) { e.slowTimer -= dt; spdMult = e.slowMult; }
+        else { e.slowMult = 1; }
 
-        // STRICT MAX-HP% STACKING POISON TICK (every 1.0s)
+        // Strict Max-HP% Stacking Poison Tick
         if (e.poisonTimer > 0 && e.poisonStacks > 0) {
           e.poisonTimer -= dt;
           e.poisonTick += dt;
           if (e.poisonTick >= 1.0) {
             e.poisonTick -= 1.0;
-            const tickDmg = Math.max(1, e.maxHp * (e.poisonPct / 100) * e.poisonStacks);
+            const tickDmg = e.maxHp * (e.poisonPctPerStack / 100) * e.poisonStacks;
             damageEnemy(e, tickDmg, '#4ade80', false);
-            spawnParticles(e.x, e.y - e.radius * 0.5, '#4ade80', 3, 40, 2.5);
+            spawnParticles(e.x, e.y - e.radius * 0.5, '#4ade80', 3, 38, 2.5);
             if (e.hp <= 0) { state.enemies.splice(i, 1); continue; }
           }
-          if (e.poisonTimer <= 0) { e.poisonStacks = 0; e.poisonTick = 0; }
+          if (e.poisonTimer <= 0) {
+            e.poisonStacks = 0;
+            e.poisonPctPerStack = 0;
+          }
         }
 
         const dx = p.x - e.x, dy = p.y - e.y;
         const d = Math.hypot(dx, dy) || 1;
         e.facing = dx >= 0 ? 1 : -1;
-        e.phase += dt * (e.type === 'imp' ? 9 : (e.type === 'skeleton' ? 11 : 6.5));
+        e.phase += dt * (e.type === 'imp' ? 9.5 : (e.type === 'skeleton' ? 11.5 : 6.5));
 
         if (e.isBoss) {
           if (e.lungeTelegraph > 0) {
@@ -1808,40 +1820,30 @@
             e.y += ((dy / d) + (dx / d) * perp) * e.speed * spdMult * dt;
             e.dashCd -= dt;
             if (e.dashCd <= 0 && d < 240) { e.dashCd = 3.6; e.dashTele = 0.35; }
-          }
-        } else {
-          e.x += (dx / d) * e.speed * spdMult * dt;
-          e.y += (dy / d) * e.speed * spdMult * dt;
-          e.trailTimer += dt;
-          if (e.type === 'slime' && e.trailTimer > 0.45) {
-            e.trailTimer = 0;
-            spawnParticles(e.x, e.y + e.radius * 0.6, 'rgba(126,34,206,0.55)', 1, 14, 2.5);
-          } else if (e.type === 'skeleton' && e.trailTimer > 0.32) {
-            e.trailTimer = 0;
-            spawnParticles(e.x, e.y, 'rgba(192,132,252,0.45)', 1, 22, 2.6);
-          }
-        }
-
-        // Contact damage with Abyssal Carapace DR + flat mitigation
+        // Contact damage with Abyssal Aegis DR + Flat Armor (bypassed in Invincible Mode)
         if (d < p.radius + e.radius - 3 && p.invulnTimer <= 0) {
-          const taken = Math.max(1, Math.round(e.damage * (1 - armor.dr) - armor.flat));
+          if (invincibleMode) {
+            // Keep HP full, no hurt voice, no crying face, no screen shake
+            p.hp = p.maxHp;
+            p.hurtTimer = 0;
+            continue;
+          }
+          const ar = getArmorStats();
+          const taken = Math.max(1, Math.round(Math.max(0, e.damage - ar.flat) * (1 - ar.dr)));
           p.hp -= taken;
           p.hurtTimer = 0.45;
           p.invulnTimer = 0.36;
-          if (armor.dr > 0.01) p.barrierFlash = 1.0;
+          if (ar.dr > 0.01) p.barrierFlash = 1.0;
           state.screenShake = Math.max(state.screenShake, 5);
           SfxSys.hurt();
+          if (p.hp / p.maxHp < 0.35 && p.hp > 0) VoiceSys.play('lowhp');
+          else VoiceSys.play('hurt');
           spawnDmgNum(p.x, p.y - 22, `-${taken}`, '#ef4444', 15);
-
           if (p.hp <= 0) {
             p.hp = 0;
             updateHUD();
             endRun();
             return;
-          } else if (p.hp / p.maxHp < 0.35) {
-            VoiceMgr.play('lowhp');
-          } else {
-            VoiceMgr.play('hurt');
           }
         }
       }
@@ -1864,32 +1866,36 @@
         o.vy += (dy / d) * 1150 * dt;
         const s = Math.hypot(o.vx, o.vy);
         if (s > 540) { o.vx = (o.vx / s) * 540; o.vy = (o.vy / s) * 540; }
-        o.x += o.vx * dt;
-        o.y += o.vy * dt;
+        o.x += o.vx * dt; o.y += o.vy * dt;
         if (d < p.radius + 10) {
-          healPlayer(o.heal, true);
+          applyHeal(o.heal);
           state.siphonOrbs.splice(i, 1);
         }
       }
 
-      // Update XP Gems
+      // Update XP Gems & Healing Drops
       const vs = getVacuumStats();
+      const pullR = state.vacuumActiveTimer > 0 ? 99999 : vs.magnetR;
+      const pullSpd = state.vacuumActiveTimer > 0 ? vs.pullSpeed * 1.9 : vs.pullSpeed;
       for (let i = state.gems.length - 1; i >= 0; i--) {
         const g = state.gems[i];
         const dx = p.x - g.x, dy = p.y - g.y;
         const d = Math.hypot(dx, dy);
-        if ((g.vacuumed || d < vs.magnetR) && d > 1) {
-          const spd = g.vacuumed ? vs.pullSpeed * 1.7 : vs.pullSpeed;
-          g.x += (dx / d) * spd * dt;
-          g.y += (dy / d) * spd * dt;
+        if (d < pullR && d > 1) {
+          g.x += (dx / d) * pullSpd * dt;
+          g.y += (dy / d) * pullSpd * dt;
         }
         if (d < p.radius + g.r + 6) {
-          p.xp += g.val * (1 + vs.bonusXpPct / 100);
+          if (g.isHeal) {
+            applyHeal(p.maxHp * 0.12);
+          } else {
+            p.xp += g.val * (1 + vs.xpMultPct / 100);
+          }
           SfxSys.xp();
           state.gems.splice(i, 1);
           if (p.xp >= p.xpToNext) {
             openLevelUp();
-            return;
+            break;
           }
         }
       }
@@ -1924,9 +1930,9 @@
     }
 
     /*************************************************************************
-     * 9. PROCEDURAL FALLBACKS & SPRITE RENDERING
+     * 9. PROCEDURAL FALLBACK ART & LAYERED SPRITE RENDERING
      *************************************************************************/
-    function drawProceduralSpeaki(c, x, y, r, moving, facing, hurt) {
+    function drawProceduralSpeaki(c, x, y, r, facing, hurt) {
       c.save();
       c.translate(x, y);
       c.scale(facing, 1);
@@ -1958,7 +1964,7 @@
       const moving = Math.hypot(p.vx, p.vy) > 6;
       const crawlToggle = Math.floor(p.crawlDist / 26) % 2 === 1;
       let key = 'speakiHappy';
-      if (p.hurtTimer > 0 || p.hp / p.maxHp < 0.35) key = 'speakiCrying';
+      if (!invincibleMode && (p.hurtTimer > 0 || p.hp / p.maxHp < 0.35)) key = 'speakiCrying';
       else if (p.levelUpExprTimer > 0) key = 'speakiLevelUp';
       else if (p.demonTimer > 0) key = 'speakiDemon';
       else if (moving && crawlToggle) key = 'speakiCrawl';
@@ -1979,20 +1985,72 @@
 
       c.rotate(tilt);
       if (asset) {
+        // speaki-demon.png faces LEFT natively, so flip horizontally relative to the other 4
         const flipX = asset.flipDefault ? -p.facing : p.facing;
         c.scale(flipX * sx, sy);
         const size = p.radius * 3.25;
         c.drawImage(asset.img, -size / 2, -size / 2 - 4, size, size);
       } else {
         c.scale(sx, sy);
-        drawProceduralSpeaki(c, 0, 0, p.radius, moving, p.facing, p.hurtTimer > 0);
+        drawProceduralSpeaki(c, 0, 0, p.radius, p.facing, !invincibleMode && p.hurtTimer > 0);
       }
       c.restore();
 
+      // Invincible Mode: Pulsing golden-violet divine/demonic rune barrier halo
+      if (invincibleMode) {
+        const pulse = Math.sin(state.time * 4.2) * 3;
+        const haloR = p.radius + 17 + pulse;
+        c.save();
+        c.translate(p.x, p.y);
+
+        // Soft golden-violet inner aura fill
+        const grad = c.createRadialGradient(0, 0, p.radius * 0.4, 0, 0, haloR + 6);
+        grad.addColorStop(0, 'rgba(250, 204, 21, 0.02)');
+        grad.addColorStop(0.72, 'rgba(168, 85, 247, 0.12)');
+        grad.addColorStop(1, 'rgba(250, 204, 21, 0.28)');
+        c.fillStyle = grad;
+        c.beginPath();
+        c.arc(0, 0, haloR + 4, 0, Math.PI * 2);
+        c.fill();
+
+        // Outer glowing gold ring
+        c.strokeStyle = 'rgba(253, 224, 71, 0.82)';
+        c.lineWidth = 2.4;
+        c.shadowColor = '#f59e0b';
+        c.shadowBlur = 14;
+        c.beginPath();
+        c.arc(0, 0, haloR, 0, Math.PI * 2);
+        c.stroke();
+
+        // Rotating dashed violet rune ring + 6 diamond nodes
+        c.rotate(state.time * 1.15);
+        c.strokeStyle = 'rgba(216, 180, 254, 0.72)';
+        c.lineWidth = 1.6;
+        c.setLineDash([7, 7]);
+        c.beginPath();
+        c.arc(0, 0, haloR - 5, 0, Math.PI * 2);
+        c.stroke();
+        c.setLineDash([]);
+
+        c.fillStyle = '#fef08a';
+        for (let k = 0; k < 6; k++) {
+          const a = (k / 6) * Math.PI * 2;
+          const rx = Math.cos(a) * haloR;
+          const ry = Math.sin(a) * haloR;
+          c.beginPath();
+          c.arc(rx, ry, 2.6, 0, Math.PI * 2);
+          c.fill();
+        }
+        c.restore();
+      }
+
+      // Abyssal Aegis barrier flash
       if (p.barrierFlash > 0) {
         c.save();
         c.strokeStyle = `rgba(192,132,252,${p.barrierFlash})`;
         c.lineWidth = 4;
+        c.shadowColor = '#a855f7';
+        c.shadowBlur = 16;
         c.beginPath();
         c.arc(p.x, p.y, p.radius + 14 + (1 - p.barrierFlash) * 10, 0, Math.PI * 2);
         c.stroke();
@@ -2007,58 +2065,36 @@
       c.save();
       c.translate(e.x, e.y);
 
-      // Boss lunge telegraph
       if (e.isBoss && e.lungeTelegraph > 0) {
-        c.strokeStyle = 'rgba(239,68,68,0.85)';
+        c.strokeStyle = 'rgba(239,68,68,0.88)';
         c.fillStyle = 'rgba(239,68,68,0.16)';
         c.lineWidth = 3;
-        c.beginPath();
-        c.arc(0, 0, e.radius + 26, 0, Math.PI * 2);
-        c.fill(); c.stroke();
+        c.beginPath(); c.arc(0, 0, e.radius + 26, 0, Math.PI * 2); c.fill(); c.stroke();
       }
 
-      // Boss / Elite rune aura
       if (e.isBoss || e.elite) {
         c.strokeStyle = e.isBoss ? 'rgba(192,132,252,0.82)' : 'rgba(236,72,153,0.75)';
         c.lineWidth = e.isBoss ? 3.5 : 2;
-        c.beginPath();
-        c.arc(0, 0, e.radius + 7 + Math.sin(state.time * 6) * 2.5, 0, Math.PI * 2);
-        c.stroke();
+        c.beginPath(); c.arc(0, 0, e.radius + 7 + Math.sin(state.time * 6) * 2.5, 0, Math.PI * 2); c.stroke();
       }
 
-      // Slow icy-violet ripple
       if (e.slowTimer > 0) {
-        c.strokeStyle = 'rgba(129,140,248,0.85)';
-        c.lineWidth = 2.4;
-        c.beginPath();
-        c.arc(0, 0, e.radius + 4, 0, Math.PI * 2);
-        c.stroke();
+        c.strokeStyle = 'rgba(129,140,248,0.88)';
+        c.lineWidth = 2.5;
+        c.beginPath(); c.arc(0, 0, e.radius + 4, 0, Math.PI * 2); c.stroke();
       }
 
-      // Poison bubbling green aura
-      if (e.poisonStacks > 0) {
-        c.strokeStyle = 'rgba(34,197,94,0.8)';
-        c.lineWidth = 2;
-        c.beginPath();
-        c.arc(0, 0, e.radius + 1.5, 0, Math.PI * 2);
-        c.stroke();
-      }
-
-      // Ground shadow
       c.fillStyle = 'rgba(0,0,0,0.44)';
       c.beginPath();
       c.ellipse(0, e.radius * 0.86, e.radius * 0.9, e.radius * 0.32, 0, 0, Math.PI * 2);
       c.fill();
 
-      // Layered per-type animation transforms
       let sx = 1, sy = 1, rot = 0, oy = 0;
       if (e.type === 'slime') {
         const j = Math.sin(e.phase);
-        sx = 1 + j * 0.14; sy = 1 - j * 0.14;
-        oy = -Math.abs(j) * 5;
+        sx = 1 + j * 0.14; sy = 1 - j * 0.14; oy = -Math.abs(j) * 5;
       } else if (e.type === 'imp') {
-        oy = Math.sin(e.phase) * 6 - 4;
-        rot = e.facing * 0.14;
+        oy = Math.sin(e.phase) * 6 - 4; rot = e.facing * 0.14;
       } else if (e.type === 'skeleton') {
         rot = Math.sin(e.phase) * 0.12;
       } else if (e.isBoss) {
@@ -2080,26 +2116,22 @@
         c.filter = 'none';
       } else {
         c.fillStyle = e.hitFlash > 0 ? '#ffffff' : (e.poisonStacks > 0 ? '#22c55e' : e.color);
-        c.beginPath();
-        c.arc(0, 0, e.radius, 0, Math.PI * 2);
-        c.fill();
+        c.beginPath(); c.arc(0, 0, e.radius, 0, Math.PI * 2); c.fill();
         c.fillStyle = '#fef08a';
-        c.beginPath();
-        c.arc(e.radius * 0.28, -e.radius * 0.18, Math.max(2.2, e.radius * 0.16), 0, Math.PI * 2);
-        c.fill();
+        c.beginPath(); c.arc(e.radius * 0.28, -e.radius * 0.18, Math.max(2.2, e.radius * 0.16), 0, Math.PI * 2); c.fill();
       }
       c.restore();
 
-      // Floating Poison Stack Badge (☠×N)
+      // Poison stack badge (☠×N) above poisoned enemies
       if (e.poisonStacks > 0) {
         c.font = '800 11px system-ui, sans-serif';
         c.textAlign = 'center';
-        c.strokeStyle = 'rgba(0,0,0,0.92)';
+        c.strokeStyle = 'rgba(0,0,0,0.9)';
         c.lineWidth = 3;
-        const label = `☠×${e.poisonStacks}`;
-        c.strokeText(label, 0, -e.radius - 7);
+        const lbl = `☠×${e.poisonStacks}`;
+        c.strokeText(lbl, 0, -e.radius - 8);
         c.fillStyle = '#4ade80';
-        c.fillText(label, 0, -e.radius - 7);
+        c.fillText(lbl, 0, -e.radius - 8);
       }
 
       c.restore();
@@ -2110,7 +2142,7 @@
      *************************************************************************/
     function render() {
       ctx.save();
-      ctx.fillStyle = '#0a0710';
+      ctx.fillStyle = '#0a0712';
       ctx.fillRect(0, 0, viewW, viewH);
 
       const shkX = state.screenShake > 0 ? (Math.random() - 0.5) * state.screenShake : 0;
@@ -2120,7 +2152,7 @@
 
       ctx.translate(-camX, -camY);
 
-      // Obsidian Rune Stone Grid Floor
+      // Tiled obsidian stone floor
       const tile = 76;
       const sx = Math.floor(camX / tile) * tile;
       const sy = Math.floor(camY / tile) * tile;
@@ -2133,11 +2165,11 @@
         ctx.beginPath(); ctx.moveTo(sx, y); ctx.lineTo(camX + viewW + tile, y); ctx.stroke();
       }
 
-      // Ground Spikes
+      // Abyssal Spikes
       for (const s of state.spikes) {
         if (!s.erupted) {
           ctx.save();
-          ctx.strokeStyle = 'rgba(239, 68, 68, 0.78)';
+          ctx.strokeStyle = 'rgba(239, 68, 68, 0.8)';
           ctx.fillStyle = 'rgba(126, 34, 206, 0.22)';
           ctx.lineWidth = 2;
           ctx.beginPath(); ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
@@ -2164,7 +2196,7 @@
         }
       }
 
-      // Expanding Pulses (Aura, Poison, Vacuum)
+      // Expanding Pulses
       for (const w of state.waves) {
         const a = Math.max(0, w.life / w.maxLife);
         ctx.save();
@@ -2176,17 +2208,21 @@
         ctx.restore();
       }
 
-      // XP Crystals
+      // XP Gems & Healing Drops
       for (const g of state.gems) {
         ctx.save();
         ctx.fillStyle = g.color;
-        ctx.beginPath();
-        ctx.moveTo(g.x, g.y - g.r);
-        ctx.lineTo(g.x + g.r * 0.78, g.y);
-        ctx.lineTo(g.x, g.y + g.r);
-        ctx.lineTo(g.x - g.r * 0.78, g.y);
-        ctx.closePath();
-        ctx.fill();
+        if (g.isHeal) {
+          ctx.beginPath(); ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2); ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.moveTo(g.x, g.y - g.r);
+          ctx.lineTo(g.x + g.r * 0.78, g.y);
+          ctx.lineTo(g.x, g.y + g.r);
+          ctx.lineTo(g.x - g.r * 0.78, g.y);
+          ctx.closePath();
+          ctx.fill();
+        }
         ctx.restore();
       }
 
@@ -2201,48 +2237,45 @@
       // Enemies
       for (const e of state.enemies) drawEnemy(ctx, e);
 
-      // Player
+      // Player (Speaki)
       drawSpeakiSprite(ctx, state.player);
 
-      // Abyssal Orbitals (Electric Cyan / Neon Aqua Orbs + Curved Trails)
+      // Astral Orbitals (Bright Cyan-Aqua Orbs + Luminous Comet Trails)
       if (state.ab.orbit.lvl > 0) {
         const ob = getOrbitStats();
-        for (let i = 0; i < ob.count; i++) {
-          const trail = state.orbitTrails[i];
-          if (trail && trail.length > 1) {
+        const p = state.player;
+        for (let k = 0; k < ob.orbs; k++) {
+          const tr = state.orbitTrails[k] || [];
+          if (tr.length > 1) {
             ctx.save();
             ctx.strokeStyle = 'rgba(34, 211, 238, 0.55)';
-            ctx.lineWidth = 4.5;
+            ctx.lineWidth = 5;
             ctx.lineCap = 'round';
             ctx.beginPath();
-            ctx.moveTo(trail[0].x, trail[0].y);
-            for (const pt of trail) ctx.lineTo(pt.x, pt.y);
+            ctx.moveTo(tr[0].x, tr[0].y);
+            for (const pt of tr) ctx.lineTo(pt.x, pt.y);
             ctx.stroke();
             ctx.restore();
           }
-          const ang = state.orbitAngle + (i / ob.count) * Math.PI * 2;
-          const ox = state.player.x + Math.cos(ang) * ob.radius;
-          const oy = state.player.y + Math.sin(ang) * ob.radius;
+          const ang = state.orbitAngle + (k / ob.orbs) * Math.PI * 2;
+          const ox = p.x + Math.cos(ang) * ob.radius;
+          const oy = p.y + Math.sin(ang) * ob.radius;
           ctx.save();
-          ctx.fillStyle = '#22d3ee';
-          ctx.shadowColor = '#06b6d4';
+          ctx.shadowColor = '#22d3ee';
           ctx.shadowBlur = 14;
-          ctx.beginPath();
-          ctx.arc(ox, oy, 8.5, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = '#ecfeff';
-          ctx.beginPath();
-          ctx.arc(ox, oy, 3.8, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.fillStyle = '#67e8f9';
+          ctx.beginPath(); ctx.arc(ox, oy, 8.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath(); ctx.arc(ox, oy, 4, 0, Math.PI * 2); ctx.fill();
           ctx.restore();
         }
       }
 
-      // Heat-Seeking Spits (Magenta / Crimson)
+      // Heat-Seeking Spits (Magenta/Crimson)
       for (const pr of state.projectiles) {
         if (pr.trail.length > 1) {
           ctx.save();
-          ctx.strokeStyle = 'rgba(236, 72, 153, 0.55)';
+          ctx.strokeStyle = 'rgba(244, 63, 94, 0.55)';
           ctx.lineWidth = 4;
           ctx.beginPath();
           ctx.moveTo(pr.trail[0].x, pr.trail[0].y);
@@ -2251,7 +2284,7 @@
           ctx.restore();
         }
         ctx.save();
-        ctx.fillStyle = '#f472b6';
+        ctx.fillStyle = '#fb7185';
         ctx.beginPath(); ctx.arc(pr.x, pr.y, 5.5, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
       }
@@ -2266,24 +2299,22 @@
       }
 
       // Floating Damage Numbers
-      if (showDamageText) {
-        for (const dm of state.dmgNums) {
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, dm.life / dm.maxLife);
-          ctx.font = `800 ${dm.size}px system-ui, sans-serif`;
-          ctx.textAlign = 'center';
-          ctx.strokeStyle = 'rgba(0,0,0,0.9)';
-          ctx.lineWidth = 3;
-          ctx.strokeText(dm.text, dm.x, dm.y);
-          ctx.fillStyle = dm.color;
-          ctx.fillText(dm.text, dm.x, dm.y);
-          ctx.restore();
-        }
+      for (const dm of state.dmgNums) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, dm.life / dm.maxLife);
+        ctx.font = `800 ${dm.size}px system-ui, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.strokeStyle = 'rgba(0,0,0,0.92)';
+        ctx.lineWidth = 3;
+        ctx.strokeText(dm.text, dm.x, dm.y);
+        ctx.fillStyle = dm.color;
+        ctx.fillText(dm.text, dm.x, dm.y);
+        ctx.restore();
       }
 
       ctx.restore();
 
-      // Atmospheric Embers & Vignette
+      // Floating embers & vignette
       ctx.save();
       for (const em of state.embers) {
         ctx.globalAlpha = em.alpha;
@@ -2298,7 +2329,7 @@
       ctx.fillStyle = vig;
       ctx.fillRect(0, 0, viewW, viewH);
 
-      // Virtual Thumbstick
+      // Virtual joystick
       if (stick.active) {
         ctx.save();
         ctx.strokeStyle = 'rgba(192,132,252,0.55)';
@@ -2314,15 +2345,15 @@
       if (state.mode === 'START') {
         pCtx.clearRect(0, 0, 112, 112);
         if (ASSETS.speakiHappy && ASSETS.speakiHappy.loaded) {
-          pCtx.drawImage(ASSETS.speakiHappy.img, 8, 8, 96, 96);
+          pCtx.drawImage(ASSETS.speakiHappy.img, 9, 9, 94, 94);
         } else {
-          drawProceduralSpeaki(pCtx, 56, 60, 26, false, 1, false);
+          drawProceduralSpeaki(pCtx, 56, 58, 26, 1, false);
         }
       }
     }
 
     /*************************************************************************
-     * 11. HUD, MODALS & BUTTON BINDINGS
+     * 11. HUD, MODALS & CONTROLS
      *************************************************************************/
     function fmtTime(s) {
       const m = Math.floor(s / 60).toString().padStart(2, '0');
@@ -2335,15 +2366,48 @@
       document.getElementById('xpFill').style.width = `${Math.min(100, (p.xp / p.xpToNext) * 100)}%`;
       document.getElementById('hudLevel').textContent = `LVL ${p.level}`;
       document.getElementById('hudXpText').textContent = `${Math.floor(p.xp)} / ${p.xpToNext} XP`;
-      document.getElementById('hpFill').style.width = `${Math.max(0, (p.hp / p.maxHp) * 100)}%`;
-      document.getElementById('hudHpText').textContent = `${Math.ceil(p.hp)} / ${p.maxHp} HP`;
+
+      const hpFill = document.getElementById('hpFill');
+      const hpWrap = hpFill.parentElement;
+      if (invincibleMode) {
+        hpFill.style.width = '100%';
+        hpFill.classList.add('hp-invincible');
+        hpWrap.classList.add('hp-wrap-invincible');
+        document.getElementById('hudHpText').textContent = `✨ INVINCIBLE (${p.maxHp} HP)`;
+      } else {
+        hpFill.style.width = `${Math.max(0, (p.hp / p.maxHp) * 100)}%`;
+        hpFill.classList.remove('hp-invincible');
+        hpWrap.classList.remove('hp-wrap-invincible');
+        document.getElementById('hudHpText').textContent = `${Math.ceil(p.hp)} / ${p.maxHp} HP`;
+      }
+
       document.getElementById('hudDR').textContent = `${Math.round(getArmorStats().dr * 100)}%`;
-      const totalLS = getLifestealStats().pct + (state.ab.spits.lvl > 0 ? getSpitStats().leechPct : 0);
-      document.getElementById('hudLS').textContent = `${totalLS.toFixed(1)}%`;
+      document.getElementById('hudLS').textContent = `${getBloodPactStats().lifestealPct.toFixed(1)}%`;
       document.getElementById('hudTimer').textContent = fmtTime(state.time);
       document.getElementById('hudKills').textContent = state.kills;
       document.getElementById('hudThreat').textContent = state.threat;
+      document.getElementById('hudInvBadge').classList.toggle('hidden', !invincibleMode);
       document.getElementById('hudVacBadge').classList.toggle('hidden', state.vacuumActiveTimer <= 0);
+    }
+
+    function syncInvincibleButtons() {
+      const label = invincibleMode ? '✨ Invincible: ON' : '🛡️ Invincible: OFF';
+      ['btnInvincibleHud', 'btnInvincibleStart', 'btnInvinciblePause'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = label;
+        el.classList.toggle('btn-invincible-on', invincibleMode);
+      });
+    }
+
+    function toggleInvincible() {
+      invincibleMode = !invincibleMode;
+      if (invincibleMode && state.player) {
+        state.player.hp = state.player.maxHp;
+        state.player.hurtTimer = 0;
+      }
+      syncInvincibleButtons();
+      if (state.mode === 'PLAYING' || state.mode === 'PAUSED') updateHUD();
     }
 
     function refreshStartRecords() {
@@ -2351,6 +2415,50 @@
       document.getElementById('bestTimeStart').textContent = fmtTime(r.bestTime);
       document.getElementById('bestLevelStart').textContent = r.bestLevel;
       document.getElementById('bestKillsStart').textContent = r.bestKills;
+      document.getElementById('totalRunsStart').textContent = r.totalRuns || 0;
+    }
+
+    function setSpeedIndex(idx) {
+      speedIdx = idx;
+      const mult = SPEED_STEPS[speedIdx];
+      const btn = document.getElementById('btnSpeed');
+      btn.textContent = `${mult}x`;
+      btn.classList.toggle('btn-speed-4x', mult === 4);
+    }
+
+    function cycleSpeed() {
+      setSpeedIndex((speedIdx + 1) % SPEED_STEPS.length);
+    }
+
+    function refreshStartRecords() {
+      const r = getRecords();
+      document.getElementById('bestTimeStart').textContent = fmtTime(r.bestTime);
+      document.getElementById('bestLevelStart').textContent = r.bestLevel;
+      document.getElementById('bestKillsStart').textContent = r.bestKills;
+      document.getElementById('totalRunsStart').textContent = r.totalRuns || 0;
+    }
+
+    function cycleSpeed() {
+      speedIdx = (speedIdx + 1) % SPEED_STEPS.length;
+      const mult = SPEED_STEPS[speedIdx];
+      const btn = document.getElementById('btnSpeed');
+      btn.textContent = `${mult}x`;
+      btn.classList.toggle('btn-speed-4x', mult === 4);
+    }
+
+    function toggleVoice() {
+      VoiceSys.enabled = !VoiceSys.enabled;
+      const btn = document.getElementById('btnVoice');
+      btn.textContent = VoiceSys.enabled ? '🗣️ Voice' : '🔇 Voice';
+      btn.classList.toggle('btn-muted', !VoiceSys.enabled);
+    }
+
+    function toggleSfx() {
+      SfxSys.init();
+      SfxSys.enabled = !SfxSys.enabled;
+      const btn = document.getElementById('btnSfx');
+      btn.textContent = SfxSys.enabled ? '🔊 SFX' : '🔇 SFX';
+      btn.classList.toggle('btn-muted', !SfxSys.enabled);
     }
 
     function startRun() {
@@ -2358,9 +2466,10 @@
       state = createState();
       seedEmbers();
       state.mode = 'PLAYING';
-      accumulator = 0;
-      setSpeedIndex(0);
-      VoiceMgr.play('start');
+      speedIdx = 0;
+      const btnSpd = document.getElementById('btnSpeed');
+      btnSpd.textContent = '1x';
+      btnSpd.classList.remove('btn-speed-4x');
 
       ['startScreen', 'pauseScreen', 'gameOverScreen', 'levelUpScreen', 'assetsModal'].forEach((id) => {
         document.getElementById(id).classList.add('hidden');
@@ -2369,6 +2478,7 @@
       document.getElementById('abilityBar').classList.remove('hidden');
       renderAbilityBar();
       updateHUD();
+      VoiceSys.play('start');
     }
 
     function togglePause() {
@@ -2395,9 +2505,9 @@
 
     function endRun() {
       state.mode = 'GAME_OVER';
-      VoiceMgr.play('gameover');
-
+      VoiceSys.play('gameover');
       const r = getRecords();
+      r.totalRuns = (r.totalRuns || 0) + 1;
       let isNew = false;
       if (state.time > r.bestTime) { r.bestTime = Math.floor(state.time); isNew = true; }
       if (state.player.level > r.bestLevel) { r.bestLevel = state.player.level; isNew = true; }
@@ -2407,72 +2517,66 @@
       document.getElementById('goTime').textContent = fmtTime(state.time);
       document.getElementById('goLevel').textContent = state.player.level;
       document.getElementById('goKills').textContent = state.kills;
-      document.getElementById('goBest').textContent = fmtTime(r.bestTime);
+      document.getElementById('goThreat').textContent = state.threat;
+      document.getElementById('goTotalDmg').textContent = Math.round(state.totalDamage).toLocaleString();
+      document.getElementById('goTotalHeal').textContent = Math.round(state.totalHealed).toLocaleString();
+      document.getElementById('goAbilities').innerHTML = ABILITY_META.map((m) =>
+        `<div class="go-ab-chip">${m.icon} ${m.name.split(' ')[0]} <span style="color:#fcd34d;">Lv.${state.ab[m.key].lvl}</span></div>`
+      ).join('');
       document.getElementById('goNewRecord').classList.toggle('hidden', !isNew);
-
-      document.getElementById('goBuildSummary').innerHTML = ABILITY_META
-        .filter((m) => state.ab[m.key].lvl > 0)
-        .map((m) => `<span class="badge">${m.icon} ${m.name} <b>Lv.${state.ab[m.key].lvl}</b></span>`)
-        .join('');
-
       document.getElementById('gameOverScreen').classList.remove('hidden');
     }
 
-    // Event Listeners
+    // Button bindings
     document.getElementById('btnStart').addEventListener('click', startRun);
     document.getElementById('btnRestartPause').addEventListener('click', startRun);
     document.getElementById('btnRestartGO').addEventListener('click', startRun);
     document.getElementById('btnPause').addEventListener('click', togglePause);
     document.getElementById('btnResume').addEventListener('click', togglePause);
-    document.getElementById('btnAssetsStart').addEventListener('click', openAssetsModal);
-    document.getElementById('btnAssetsHud').addEventListener('click', openAssetsModal);
-    document.getElementById('btnAssetsPause').addEventListener('click', openAssetsModal);
+    document.getElementById('btnInvincibleHud').addEventListener('click', toggleInvincible);
+    document.getElementById('btnInvincibleStart').addEventListener('click', toggleInvincible);
+    document.getElementById('btnInvinciblePause').addEventListener('click', toggleInvincible);
+    document.getElementById('btnSpritesStart').addEventListener('click', openAssetsModal);
+    document.getElementById('btnSpritesHud').addEventListener('click', openAssetsModal);
+    document.getElementById('btnSpritesPause').addEventListener('click', openAssetsModal);
     document.getElementById('btnCloseAssets').addEventListener('click', closeAssetsModal);
-
-    document.getElementById('btnSpeed').addEventListener('click', () => setSpeedIndex(speedIdx + 1));
-
-    document.getElementById('btnVoice').addEventListener('click', (e) => {
-      VoiceMgr.muted = !VoiceMgr.muted;
-      e.currentTarget.classList.toggle('btn-muted', VoiceMgr.muted);
-      e.currentTarget.textContent = VoiceMgr.muted ? '🔇 Voice' : '🗣️ Voice';
+    document.getElementById('btnSpeed').addEventListener('click', cycleSpeed);
+    document.getElementById('btnVoice').addEventListener('click', toggleVoice);
+    document.getElementById('btnSfx').addEventListener('click', toggleSfx);
+    document.getElementById('btnDmgNums').addEventListener('click', () => {
+      showDmgNums = !showDmgNums;
+      document.getElementById('btnDmgNums').classList.toggle('btn-muted', !showDmgNums);
     });
 
-    document.getElementById('btnSfx').addEventListener('click', (e) => {
-      SfxSys.init();
-      SfxSys.muted = !SfxSys.muted;
-      e.currentTarget.classList.toggle('btn-muted', SfxSys.muted);
-      e.currentTarget.textContent = SfxSys.muted ? '🔇 SFX' : '🔊 SFX';
-    });
-
-    document.getElementById('btnDmgText').addEventListener('click', (e) => {
-      showDamageText = !showDamageText;
-      e.currentTarget.classList.toggle('btn-muted', !showDamageText);
-    });
-
-    // Fixed-Timestep Main Loop
+    // Fixed-timestep sub-stepping loop (1x, 2x, 4x)
     let lastTs = performance.now();
+    let accumulator = 0;
     function frame(ts) {
       const rawDt = Math.min((ts - lastTs) / 1000, 0.05);
       lastTs = ts;
-
       if (state.mode === 'PLAYING') {
-        accumulator += rawDt * SPEED_STEPS[speedIdx];
+        const mult = SPEED_STEPS[speedIdx];
+        accumulator += rawDt * mult;
         let steps = 0;
-        while (accumulator >= FIXED_DT && steps < 8) {
-          fixedUpdate(FIXED_DT);
+        const maxSteps = mult * 2 + 2;
+        while (accumulator >= FIXED_DT && steps < maxSteps) {
+          stepSimulation(FIXED_DT);
           accumulator -= FIXED_DT;
           steps++;
+          if (state.mode !== 'PLAYING') { accumulator = 0; break; }
         }
         updateHUD();
+      } else {
+        accumulator = 0;
       }
-
       render();
       requestAnimationFrame(frame);
     }
 
     window.onload = () => {
       initAssets();
-      VoiceMgr.init();
+      VoiceSys.init();
+      syncInvincibleButtons();
       refreshStartRecords();
       lastTs = performance.now();
       requestAnimationFrame(frame);
