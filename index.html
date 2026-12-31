@@ -573,7 +573,7 @@
   <div id="startScreen" class="modal-backdrop">
     <div class="gothic-panel modal-box">
       <div>
-        <div style="font-size:11px;font-weight:800;letter-spacing:0.24em;text-transform:uppercase;color:#c084fc;">Infinite Dark-Fantasy Survivor · v2.7</div>
+        <div style="font-size:11px;font-weight:800;letter-spacing:0.24em;text-transform:uppercase;color:#c084fc;">Infinite Dark-Fantasy Survivor · v2.8</div>
         <h1 class="title-main font-gothic">SPEAKI</h1>
         <div class="title-sub font-gothic">Dark Demon Lord</div>
       </div>
@@ -1209,25 +1209,32 @@
     seedEmbers();
 
     // --- Infinite Scaling Stat Formulas for All 8 Abilities ---
+    const AURA_BASE_RADIUS = 126; // Lv.1 radius (108 + 18)
+    const AURA_MAX_RADIUS = AURA_BASE_RADIUS * 3; // Capped at 3x base range (378px)
+    const POISON_BASE_RADIUS = 172; // Lv.1 radius (150 + 22)
+    const POISON_MAX_RADIUS = POISON_BASE_RADIUS * 3; // Capped at 3x base range (516px)
+
     function getAuraStats(lvl = state.ab.aura.lvl) {
-      if (lvl <= 0) return { pps: 0, cd: 99, radius: 0, damage: 0 };
+      if (lvl <= 0) return { pps: 0, cd: 99, radius: 0, maxRadius: AURA_MAX_RADIUS, damage: 0 };
       const pps = 0.65 + (lvl - 1) * 0.14;
       return {
         pps,
         cd: 1 / pps,
-        radius: Math.round(108 + lvl * 18),
+        radius: Math.min(AURA_MAX_RADIUS, Math.round(108 + lvl * 18)),
+        maxRadius: AURA_MAX_RADIUS,
         damage: Math.round(18 + lvl * 11 + Math.pow(lvl, 1.22) * 3)
       };
     }
 
     function getPoisonStats(lvl = state.ab.poison.lvl) {
-      if (lvl <= 0) return { pps: 0, cd: 99, radius: 0, pctMaxHp: 0, slowPct: 0, dur: 0 };
+      if (lvl <= 0) return { pps: 0, cd: 99, radius: 0, maxRadius: POISON_MAX_RADIUS, pctMaxHp: 0, slowPct: 0, dur: 0 };
       const pps = 0.34 + (lvl - 1) * 0.08;
       return {
         pps,
         cd: 1 / pps,
-        radius: Math.round(150 + lvl * 22),
-        pctMaxHp: 3 + (lvl - 1) * 0.85, // Fixed % of enemy MAX HP per stack every second
+        radius: Math.min(POISON_MAX_RADIUS, Math.round(150 + lvl * 22)),
+        maxRadius: POISON_MAX_RADIUS,
+        pctMaxHp: 1, // Fixed 1% of enemy MAX HP per stack every second (stacks infinitely)
         slowPct: Math.min(78, 30 + lvl * 5),
         dur: 5.0 + lvl * 0.6
       };
@@ -1308,16 +1315,22 @@
         key: 'aura', name: 'Dark Pulse Aura', icon: '🟣', tag: 'AoE Pulse',
         desc: (l) => {
           const c = getAuraStats(l), n = getAuraStats(l + 1);
-          return `Crimson-violet ring: <b>${c.damage}→${n.damage} DMG</b> · Speed <b>${c.pps.toFixed(2)}→${n.pps.toFixed(2)}/s</b> · Range <b>${c.radius}→${n.radius}px</b>.`;
+          const rangeStr = c.radius >= c.maxRadius
+            ? `<b>${c.maxRadius}px (MAX 3x)</b>`
+            : `<b>${c.radius}→${n.radius}px</b>${n.radius >= n.maxRadius ? ' (MAX)' : ''}`;
+          return `Crimson-violet ring: <b>${c.damage}→${n.damage} DMG</b> · Speed <b>${c.pps.toFixed(2)}→${n.pps.toFixed(2)}/s</b> · Range ${rangeStr}.`;
         }
       },
       {
-        key: 'poison', name: 'Venomous Slow Pulse', icon: '☠️', tag: 'Max-HP% Poison',
+        key: 'poison', name: 'Venomous Slow Pulse', icon: '☠️', tag: '1% Max-HP Poison',
         desc: (l) => {
           const c = getPoisonStats(l), n = getPoisonStats(l + 1);
+          const rangeStr = c.radius >= c.maxRadius
+            ? `<b>${c.maxRadius}px (MAX 3x)</b>`
+            : `<b>${c.radius}→${n.radius}px</b>${n.radius >= n.maxRadius ? ' (MAX)' : ''}`;
           return l === 0
-            ? `Slows <b>${n.slowPct}%</b> & applies stacking <b>${n.pctMaxHp.toFixed(1)}% Max-HP/s</b> poison · <b>${n.pps.toFixed(2)}/s</b> · Range <b>${n.radius}px</b>.`
-            : `Stacking Poison <b>${c.pctMaxHp.toFixed(1)}%→${n.pctMaxHp.toFixed(1)}% Max-HP/s</b> · Slow <b>${c.slowPct}%→${n.slowPct}%</b> · Speed <b>${c.pps.toFixed(2)}→${n.pps.toFixed(2)}/s</b> · Range <b>${c.radius}→${n.radius}px</b>.`;
+            ? `Slows <b>${n.slowPct}%</b> & applies stacking <b>1% Max-HP/s</b> poison per hit · Speed <b>${n.pps.toFixed(2)}/s</b> · Range <b>${n.radius}px</b> (max ${n.maxRadius}px).`
+            : `Stacking <b>1% Max-HP/s</b> per stack · Speed <b>${c.pps.toFixed(2)}→${n.pps.toFixed(2)}/s</b> · Dur <b>${c.dur.toFixed(1)}→${n.dur.toFixed(1)}s</b> · Slow <b>${c.slowPct}%→${n.slowPct}%</b> · Range ${rangeStr}.`;
         }
       },
       {
